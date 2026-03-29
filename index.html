@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ameer Hamza — AI/ML Professional Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#060810;--surface:#0c1018;--surface2:#111520;--border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.1);--text:#dde4f0;--muted:#6b7a96;
+  --accent:#5b8fff;--accent2:#38bdf8;--gold:#f0b429;
+  --sup:#5b8fff;--unsup:#b388ff;--tab:#34d399;--cv:#fb923c;--nlp:#f472b6;--gen:#facc15;
+  --nn:#10b981;--nn2:#06d6a0;
+  --llm:#e879f9;--llm2:#c026d3;--llm-glow:rgba(232,121,249,0.12);
+  --xai:#f43f5e;--xai2:#fb7185;--xai-glow:rgba(244,63,94,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Bricolage Grotesque',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,8,16,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:1.15rem;color:var(--text);}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;}
+.nav-links a{font-size:.72rem;color:var(--muted);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;padding:5px 10px;border-radius:6px;}
+.nav-links a:hover{color:var(--accent);background:rgba(91,143,255,.06);}
+.nav-links a.nn-link{color:var(--nn);}
+.nav-links a.nn-link:hover{background:rgba(16,185,129,.06);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(91,143,255,.07) 0%,transparent 70%);pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(91,143,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(91,143,255,.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid rgba(91,143,255,.25);border-radius:100px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:rgba(91,143,255,.06);margin-bottom:28px;}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:8px;}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:clamp(.9rem,2vw,1.1rem);color:var(--muted);max-width:580px;margin:20px auto 40px;font-weight:300;}
+.hero-artifacts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:40px;}
+.artifact-pill{padding:10px 20px;border-radius:12px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .2s;border:1px solid;}
+.artifact-pill.a1{background:rgba(91,143,255,.1);border-color:rgba(91,143,255,.25);color:var(--accent);}
+.artifact-pill.a1:hover{background:rgba(91,143,255,.18);}
+.artifact-pill.a2{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);color:var(--nn);}
+.artifact-pill.a2:hover{background:rgba(16,185,129,.18);}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.hmeta{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.hmeta strong{color:var(--text);font-weight:500;}
+.hdot{width:4px;height:4px;border-radius:50%;background:var(--accent);}
+.scroll-down{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;animation:bob 2s ease infinite;}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+
+/* SHARED */
+.section{position:relative;z-index:1;}
+.container{max-width:1160px;margin:0 auto;padding:0 32px;}
+.sec-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+.sec-label.nn{color:var(--nn);}
+.sec-title{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.02em;margin-bottom:48px;line-height:1.15;}
+.sec-title span{color:var(--accent);font-style:italic;}
+.sec-title span.nn{color:var(--nn);}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+
+/* ARTIFACT DIVIDER BANNER */
+.artifact-banner{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:32px 0;}
+.artifact-banner-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.artifact-num{font-family:'Instrument Serif',serif;font-size:3rem;line-height:1;font-weight:400;opacity:.15;}
+.artifact-banner h2{font-family:'Instrument Serif',serif;font-size:1.6rem;margin-bottom:4px;}
+.artifact-banner p{font-size:.85rem;color:var(--muted);}
+.artifact-banner .abadge{font-size:.7rem;padding:4px 12px;border-radius:100px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:inline-block;}
+
+/* BIO */
+.bio-section{padding:100px 0 80px;}
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.bio-avatar{width:100px;height:100px;border-radius:20px;background:linear-gradient(135deg,rgba(91,143,255,.2),rgba(179,136,255,.2));border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:2.5rem;margin-bottom:20px;color:var(--accent);}
+.bio-name{font-family:'Instrument Serif',serif;font-size:1.9rem;margin-bottom:4px;}
+.bio-role{font-size:.82rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;font-weight:600;}
+.bio-text{font-size:.9rem;color:#8a9bbf;line-height:1.85;margin-bottom:14px;}
+.bio-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+.bio-tag{font-size:.73rem;padding:4px 11px;border-radius:100px;background:var(--surface2);border:1px solid var(--border2);color:var(--muted);}
+.value-prop-box{background:linear-gradient(135deg,rgba(91,143,255,.08),rgba(56,189,248,.05));border:1px solid rgba(91,143,255,.2);border-radius:20px;padding:32px;}
+.value-prop-box h3{font-family:'Instrument Serif',serif;font-size:1.35rem;margin-bottom:6px;}
+.vp-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-weight:600;}
+.value-prop-box p{font-size:.86rem;color:#8a9bbf;line-height:1.8;margin-bottom:14px;}
+.vp-items{display:flex;flex-direction:column;gap:11px;margin-top:18px;}
+.vp-item{display:flex;align-items:flex-start;gap:11px;font-size:.83rem;color:var(--muted);}
+.vp-icon{width:26px;height:26px;border-radius:7px;background:rgba(91,143,255,.1);border:1px solid rgba(91,143,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.78rem;}
+
+/* LEGEND */
+.legend-section{padding:70px 0 40px;}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:44px;}
+.legend-card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:16px 18px;display:flex;align-items:center;gap:12px;}
+.legend-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.legend-card h4{font-size:.83rem;font-weight:700;margin-bottom:2px;}
+.legend-card p{font-size:.73rem;color:var(--muted);line-height:1.4;}
+
+/* ALGO CARDS */
+.algo-section{padding:36px 0 80px;}
+.algo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;}
+.algo-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;opacity:0;transform:translateY(20px);animation:fadeUp .5s ease forwards;}
+.algo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:17px 17px 0 0;}
+.algo-card.supervised::before{background:linear-gradient(90deg,var(--sup),transparent);}
+.algo-card.unsupervised::before{background:linear-gradient(90deg,var(--unsup),transparent);}
+.algo-card:hover{transform:translateY(-3px);border-color:rgba(91,143,255,.2);box-shadow:0 14px 44px rgba(0,0,0,.45);}
+.algo-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.algo-num{font-size:.67rem;color:var(--muted);letter-spacing:.1em;font-weight:600;}
+.type-badge{font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:100px;}
+.type-badge.supervised{background:rgba(91,143,255,.12);color:var(--sup);border:1px solid rgba(91,143,255,.2);}
+.type-badge.unsupervised{background:rgba(179,136,255,.12);color:var(--unsup);border:1px solid rgba(179,136,255,.2);}
+.algo-name{font-family:'Instrument Serif',serif;font-size:1.15rem;margin-bottom:9px;line-height:1.2;}
+.algo-desc{font-size:.8rem;color:var(--muted);line-height:1.68;margin-bottom:16px;}
+.domain-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
+.dtag{font-size:.67rem;font-weight:600;padding:2px 8px;border-radius:100px;}
+.dtag.tab{background:rgba(52,211,153,.1);color:var(--tab);border:1px solid rgba(52,211,153,.2);}
+.dtag.cv{background:rgba(251,146,60,.1);color:var(--cv);border:1px solid rgba(251,146,60,.2);}
+.dtag.nlp{background:rgba(244,114,182,.1);color:var(--nlp);border:1px solid rgba(244,114,182,.2);}
+.dtag.gen{background:rgba(250,204,21,.1);color:var(--gen);border:1px solid rgba(250,204,21,.2);}
+.uc-label{font-size:.67rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:5px;font-weight:600;}
+.use-cases{display:flex;flex-wrap:wrap;gap:5px;}
+.uc{font-size:.71rem;background:var(--surface2);border:1px solid var(--border);padding:2px 7px;border-radius:5px;color:var(--text);}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+.algo-card:nth-child(1){animation-delay:.04s;}.algo-card:nth-child(2){animation-delay:.08s;}.algo-card:nth-child(3){animation-delay:.12s;}.algo-card:nth-child(4){animation-delay:.16s;}.algo-card:nth-child(5){animation-delay:.20s;}.algo-card:nth-child(6){animation-delay:.24s;}.algo-card:nth-child(7){animation-delay:.28s;}.algo-card:nth-child(8){animation-delay:.32s;}.algo-card:nth-child(9){animation-delay:.36s;}.algo-card:nth-child(10){animation-delay:.40s;}.algo-card:nth-child(11){animation-delay:.44s;}
+
+/* MAP */
+.map-section{padding:70px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.map-diagram{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:16px;overflow:hidden;border:1px solid var(--border);max-width:900px;margin:0 auto;}
+.map-hdr{grid-column:1/-1;background:var(--surface2);padding:16px 26px;display:flex;align-items:center;gap:10px;}
+.map-hdr h3{font-family:'Instrument Serif',serif;font-size:1rem;}
+.map-cell{padding:24px;background:var(--bg);transition:background .2s;}
+.map-cell:hover{background:var(--surface2);}
+.map-cell h4{font-size:.85rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.map-cell ul{list-style:none;}
+.map-cell ul li{font-size:.78rem;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px;}
+.map-cell ul li:last-child{border-bottom:none;}
+.map-cell ul li::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.map-cell.sup ul li::before{background:var(--sup);}.map-cell.unsup ul li::before{background:var(--unsup);}
+.map-cell.tab ul li::before{background:var(--tab);}.map-cell.cv ul li::before{background:var(--cv);}
+.map-cell.nlp ul li::before{background:var(--nlp);}.map-cell.gen ul li::before{background:var(--gen);}
+
+/* ARTIFACT INFO BOX */
+.artifact-section{padding:80px 0;}
+.artifact-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:900px;margin:0 auto;}
+.artifact-box.nn-box{border-color:rgba(16,185,129,.15);background:linear-gradient(135deg,rgba(16,185,129,.03),var(--surface));}
+.artifact-box h2{font-family:'Instrument Serif',serif;font-size:1.55rem;margin-bottom:6px;}
+.artifact-header-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;font-weight:600;}
+.artifact-header-label.nn{color:var(--nn);}
+.artifact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.afield{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:20px;}
+.afield-label{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:7px;font-weight:700;display:flex;align-items:center;gap:5px;}
+.afield-label.nn{color:var(--nn);}
+.afield-label::before{content:'';width:3px;height:13px;border-radius:2px;background:var(--accent);}
+.afield-label.nn::before{background:var(--nn);}
+.afield p{font-size:.82rem;color:#8a9bbf;line-height:1.75;}
+.afield.full{grid-column:1/-1;}
+.vp-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px;}
+.vp-card{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:13px;}
+.vp-card h5{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:5px;}
+.vp-card p{font-size:.76rem;color:var(--muted);line-height:1.6;}
+.refs-list{list-style:none;margin-top:9px;}
+.refs-list li{font-size:.8rem;color:#8a9bbf;padding:5px 0;border-bottom:1px solid var(--border);line-height:1.6;}
+.refs-list li:last-child{border-bottom:none;}
+
+/* RATIONALE */
+.rationale-section{padding:80px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.rationale-box{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:38px;max-width:940px;margin:0 auto;}
+.rationale-box h2{font-family:'Instrument Serif',serif;font-size:1.45rem;margin-bottom:7px;}
+.rationale-intro{font-size:.84rem;color:var(--muted);line-height:1.75;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid var(--border);}
+.rationale-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.r-item{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:19px;transition:border-color .2s;}
+.r-item:hover{border-color:rgba(91,143,255,.22);}
+.r-item h4{font-size:.86rem;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.r-item p{font-size:.79rem;color:var(--muted);line-height:1.7;}
+.rbadge{font-size:.61rem;padding:2px 7px;border-radius:100px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+
+/* REFLECTION */
+.reflection-section{padding:80px 0;}
+.reflection-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:44px;max-width:860px;margin:0 auto;position:relative;overflow:hidden;}
+.reflection-box.nn-ref{border-color:rgba(16,185,129,.15);}
+.reflection-box::after{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(91,143,255,.05) 0%,transparent 70%);pointer-events:none;}
+.reflection-box h2{font-family:'Instrument Serif',serif;font-size:1.6rem;margin-bottom:32px;}
+.r-block{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border);}
+.r-block:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.r-block h3{font-size:.84rem;font-weight:700;color:var(--accent);margin-bottom:9px;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.06em;}
+.r-block h3.nn{color:var(--nn);}
+.r-block p{font-size:.88rem;color:#8a9bbf;line-height:1.85;}
+
+/* ═══════════════════════════════════════════════
+   ARTIFACT 2 — NEURAL NETWORKS
+═══════════════════════════════════════════════ */
+
+/* NN HERO */
+.nn-hero{padding:100px 0 60px;position:relative;overflow:hidden;}
+.nn-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(16,185,129,.06) 0%,transparent 70%);pointer-events:none;}
+.nn-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(16,185,129,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,.02) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+
+/* NN DIAGRAM */
+.nn-diagram-section{padding:60px 0 80px;}
+.nn-diagram-wrap{background:var(--surface);border:1px solid rgba(16,185,129,.15);border-radius:20px;padding:40px;max-width:960px;margin:0 auto;}
+.nn-diagram-title{font-family:'Instrument Serif',serif;font-size:1.3rem;margin-bottom:6px;}
+.nn-diagram-sub{font-size:.83rem;color:var(--muted);margin-bottom:36px;}
+
+/* SVG Neural Network Diagram */
+.nn-svg-wrap{width:100%;overflow-x:auto;margin-bottom:32px;}
+.nn-svg-wrap svg{display:block;margin:0 auto;}
+
+/* Data flow labels */
+.flow-labels{display:flex;justify-content:space-around;margin-top:16px;margin-bottom:8px;}
+.flow-label{text-align:center;font-size:.75rem;font-weight:700;padding:6px 14px;border-radius:8px;}
+.flow-label.input{background:rgba(91,143,255,.1);color:var(--sup);border:1px solid rgba(91,143,255,.2);}
+.flow-label.hidden{background:rgba(16,185,129,.1);color:var(--nn);border:1px solid rgba(16,185,129,.2);}
+.flow-label.output{background:rgba(250,204,21,.1);color:var(--gen);border:1px solid rgba(250,204,21,.2);}
+.flow-arrow{font-size:.9rem;color:var(--muted);display:flex;align-items:center;}
+
+/* NN COMPONENT CARDS */
+.nn-components{padding:0 0 80px;}
+.nn-comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+.nn-comp-card{background:var(--surface);border:1px solid rgba(16,185,129,.12);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;}
+.nn-comp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--nn),transparent);border-radius:18px 18px 0 0;}
+.nn-comp-card:hover{transform:translateY(-3px);border-color:rgba(16,185,129,.28);box-shadow:0 14px 44px rgba(0,0,0,.45);}
+.nn-comp-icon{width:46px;height:46px;border-radius:13px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;}
+.nn-comp-num{font-size:.67rem;color:var(--nn);letter-spacing:.1em;font-weight:700;margin-bottom:6px;text-transform:uppercase;}
+.nn-comp-name{font-family:'Instrument Serif',serif;font-size:1.2rem;margin-bottom:10px;}
+.nn-comp-def{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.nn-comp-detail-label{font-size:.67rem;text-transform:uppercase;letter-spacing:.1em;color:var(--nn);margin-bottom:7px;font-weight:700;}
+.nn-comp-detail{font-size:.8rem;color:#8a9bbf;line-height:1.7;margin-bottom:12px;}
+.nn-comp-examples{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.nn-ex{font-size:.71rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15);color:var(--nn);padding:2px 8px;border-radius:5px;}
+
+/* NN PLAYGROUND NOTE */
+.playground-section{padding:0 0 80px;}
+.playground-box{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(6,214,160,.04));border:1px solid rgba(16,185,129,.2);border-radius:18px;padding:36px;max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;}
+.playground-box h3{font-family:'Instrument Serif',serif;font-size:1.4rem;margin-bottom:10px;}
+.playground-box p{font-size:.86rem;color:#8a9bbf;line-height:1.8;margin-bottom:12px;}
+.playground-findings{display:flex;flex-direction:column;gap:10px;}
+.finding{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:14px;display:flex;gap:11px;align-items:flex-start;}
+.finding-icon{width:28px;height:28px;border-radius:7px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.18);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.finding p{font-size:.8rem;color:var(--muted);line-height:1.6;margin:0;}
+
+/* SUMMARY SLIDE */
+.summary-section{padding:0 0 80px;}
+.summary-box{background:linear-gradient(135deg,var(--surface),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.15);border-radius:20px;padding:48px;max-width:900px;margin:0 auto;text-align:center;}
+.summary-box h2{font-family:'Instrument Serif',serif;font-size:2rem;margin-bottom:14px;}
+.summary-box .sum-sub{font-size:.92rem;color:var(--muted);max-width:580px;margin:0 auto 40px;}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px;}
+.sum-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:left;}
+.sum-card h4{font-family:'Instrument Serif',serif;font-size:1rem;margin-bottom:8px;color:var(--nn);}
+.sum-card p{font-size:.79rem;color:var(--muted);line-height:1.65;}
+.sum-insight{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:14px;padding:24px;text-align:left;}
+.sum-insight h4{font-size:.85rem;font-weight:700;color:var(--nn);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;}
+.sum-insight p{font-size:.86rem;color:#8a9bbf;line-height:1.8;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:36px 32px;text-align:center;color:var(--muted);font-size:.78rem;}
+footer strong{color:var(--text);}
+
+/* ═══════════════════════════════════════════════
+   ARTIFACT 3 — LLM TRAINING & COSTS
+═══════════════════════════════════════════════ */
+.llm-accent{color:var(--llm);}
+.sec-label.llm{color:var(--llm);}
+.sec-title span.llm{color:var(--llm);font-style:italic;}
+.artifact-box.llm-box{border-color:rgba(232,121,249,.15);background:linear-gradient(135deg,rgba(232,121,249,.03),var(--surface));}
+.artifact-header-label.llm{color:var(--llm);}
+.afield-label.llm{color:var(--llm);}
+.afield-label.llm::before{background:var(--llm);}
+.r-block h3.llm{color:var(--llm);}
+.reflection-box.llm-ref{border-color:rgba(232,121,249,.15);}
+
+/* LLM Training Steps */
+.training-steps{display:flex;flex-direction:column;gap:0;max-width:900px;margin:0 auto 60px;}
+.tstep{display:grid;grid-template-columns:60px 1fr;gap:0;position:relative;}
+.tstep:not(:last-child)::after{content:'';position:absolute;left:29px;top:60px;bottom:-20px;width:2px;background:linear-gradient(180deg,rgba(232,121,249,.3),rgba(232,121,249,.05));z-index:0;}
+.tstep-num{display:flex;flex-direction:column;align-items:center;padding-top:18px;z-index:1;}
+.tstep-circle{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,rgba(232,121,249,.2),rgba(192,38,211,.1));border:2px solid rgba(232,121,249,.35);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:.95rem;color:var(--llm);font-weight:400;flex-shrink:0;}
+.tstep-content{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 26px;margin-bottom:20px;margin-left:16px;transition:border-color .2s;}
+.tstep-content:hover{border-color:rgba(232,121,249,.2);}
+.tstep-tag{font-size:.67rem;text-transform:uppercase;letter-spacing:.12em;color:var(--llm);font-weight:700;margin-bottom:6px;}
+.tstep-title{font-family:'Instrument Serif',serif;font-size:1.15rem;margin-bottom:8px;}
+.tstep-desc{font-size:.82rem;color:var(--muted);line-height:1.72;margin-bottom:12px;}
+.tstep-resource{display:flex;flex-wrap:wrap;gap:6px;}
+.tres{font-size:.7rem;background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.15);color:var(--llm);padding:2px 8px;border-radius:5px;}
+
+/* Resource Cost Cards */
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-bottom:60px;}
+.res-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s;}
+.res-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--llm),transparent);border-radius:18px 18px 0 0;}
+.res-card:hover{transform:translateY(-3px);border-color:rgba(232,121,249,.2);}
+.res-icon{width:44px;height:44px;border-radius:12px;background:rgba(232,121,249,.1);border:1px solid rgba(232,121,249,.18);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px;}
+.res-name{font-family:'Instrument Serif',serif;font-size:1.1rem;margin-bottom:8px;}
+.res-desc{font-size:.81rem;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+.res-stat{background:rgba(232,121,249,.07);border:1px solid rgba(232,121,249,.12);border-radius:8px;padding:10px 12px;font-size:.78rem;color:var(--llm);margin-bottom:6px;}
+.res-stat strong{color:var(--text);display:block;font-size:.85rem;margin-bottom:2px;}
+
+/* Model Comparison Table */
+.model-compare{max-width:960px;margin:0 auto 60px;background:var(--surface);border:1px solid rgba(232,121,249,.15);border-radius:18px;overflow:hidden;}
+.mc-header{background:var(--surface2);padding:18px 24px;display:flex;align-items:center;gap:10px;}
+.mc-header h3{font-family:'Instrument Serif',serif;font-size:1.05rem;}
+.mc-table{width:100%;border-collapse:collapse;}
+.mc-table th{background:rgba(232,121,249,.07);padding:12px 16px;text-align:left;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--llm);border-bottom:1px solid var(--border);}
+.mc-table td{padding:12px 16px;font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--border);vertical-align:top;}
+.mc-table tr:last-child td{border-bottom:none;}
+.mc-table tr:hover td{background:rgba(232,121,249,.03);}
+.mc-table td:first-child{font-weight:700;color:var(--text);}
+.model-badge{display:inline-block;font-size:.67rem;padding:2px 8px;border-radius:100px;font-weight:700;margin-bottom:4px;}
+.mb-openai{background:rgba(16,185,129,.1);color:var(--nn);border:1px solid rgba(16,185,129,.2);}
+.mb-anthropic{background:rgba(232,121,249,.1);color:var(--llm);border:1px solid rgba(232,121,249,.2);}
+.mb-google{background:rgba(250,204,21,.1);color:var(--gen);border:1px solid rgba(250,204,21,.2);}
+.mb-meta{background:rgba(91,143,255,.1);color:var(--sup);border:1px solid rgba(91,143,255,.2);}
+
+/* Cost breakdown chart */
+.cost-viz{max-width:900px;margin:0 auto 60px;background:var(--surface);border:1px solid rgba(232,121,249,.12);border-radius:18px;padding:32px;}
+.cost-viz h3{font-family:'Instrument Serif',serif;font-size:1.2rem;margin-bottom:6px;}
+.cost-viz p{font-size:.82rem;color:var(--muted);margin-bottom:28px;}
+.cost-bars{display:flex;flex-direction:column;gap:16px;}
+.cost-bar-row{display:grid;grid-template-columns:160px 1fr 80px;gap:16px;align-items:center;}
+.cost-bar-label{font-size:.82rem;color:var(--text);font-weight:500;}
+.cost-bar-track{background:var(--surface2);border-radius:100px;height:10px;overflow:hidden;}
+.cost-bar-fill{height:100%;border-radius:100px;transition:width .5s ease;}
+.cost-bar-pct{font-size:.78rem;color:var(--muted);text-align:right;}
+
+/* ═══════════════════════════════════════════════
+   ARTIFACT 4 — XAI STYLES
+═══════════════════════════════════════════════ */
+.sec-label.xai{color:var(--xai);}
+.sec-title span.xai{color:var(--xai);font-style:italic;}
+.artifact-box.xai-box{border-color:rgba(244,63,94,.15);background:linear-gradient(135deg,rgba(244,63,94,.03),var(--surface));}
+.artifact-header-label.xai{color:var(--xai);}
+.afield-label.xai{color:var(--xai);}
+.afield-label.xai::before{background:var(--xai);}
+.r-block h3.xai{color:var(--xai);}
+.reflection-box.xai-ref{border-color:rgba(244,63,94,.15);}
+
+/* XAI Definition Box */
+.xai-def-box{background:linear-gradient(135deg,rgba(244,63,94,.06),rgba(251,113,133,.03));border:1px solid rgba(244,63,94,.2);border-radius:20px;padding:36px;margin-bottom:48px;}
+.xai-def-box h3{font-family:'Instrument Serif',serif;font-size:1.5rem;margin-bottom:14px;}
+.xai-def-box p{font-size:.88rem;color:#9bafc9;line-height:1.82;margin-bottom:14px;}
+.xai-importance-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:20px;}
+.xai-imp-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.xai-imp-card .imp-icon{font-size:1.3rem;margin-bottom:8px;}
+.xai-imp-card h4{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+.xai-imp-card p{font-size:.77rem;color:var(--muted);line-height:1.6;}
+
+/* Challenge Cards */
+.xai-challenges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:20px;}
+.xai-ch-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;}
+.xai-ch-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4);}
+.xai-ch-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:16px 16px 0 0;}
+.xai-ch-card.x1::before{background:linear-gradient(90deg,var(--xai),transparent);}
+.xai-ch-card.x2::before{background:linear-gradient(90deg,var(--llm),transparent);}
+.xai-ch-card.x3::before{background:linear-gradient(90deg,var(--nn),transparent);}
+.xai-ch-card.x4::before{background:linear-gradient(90deg,var(--gen),transparent);}
+.xai-ch-card.x5::before{background:linear-gradient(90deg,var(--unsup),transparent);}
+.xai-ch-card.x6::before{background:linear-gradient(90deg,var(--cv),transparent);}
+.xai-ch-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:12px;}
+.xai-ch-num{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.xai-ch-title{font-family:'Instrument Serif',serif;font-size:1.05rem;margin-bottom:8px;}
+.xai-ch-desc{font-size:.79rem;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.xai-ch-badge{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:100px;display:inline-block;}
+
+/* XAI Technique Cards */
+.xai-tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.xai-tech-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;transition:border-color .2s;}
+.xai-tech-card:hover{border-color:rgba(244,63,94,.2);}
+.xai-tech-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.xai-tech-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.xai-tech-tag{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.xai-tech-name{font-family:'Instrument Serif',serif;font-size:1.05rem;line-height:1.2;}
+.xai-tech-desc{font-size:.8rem;color:var(--muted);line-height:1.72;margin-bottom:12px;}
+.xai-tech-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.xai-tag{font-size:.69rem;font-weight:500;padding:2px 8px;border-radius:5px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);}
+
+/* Industry Company Cards */
+.xai-company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;}
+.xai-company-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;transition:transform .2s;}
+.xai-company-card:hover{transform:translateY(-2px);}
+.xai-company-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.xai-company-logo{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0;}
+.xai-company-name{font-family:'Instrument Serif',serif;font-size:.95rem;}
+.xai-company-model{font-size:.68rem;color:var(--muted);}
+.xai-company-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.xai-company-list li{font-size:.77rem;color:var(--muted);line-height:1.6;display:flex;align-items:flex-start;gap:6px;}
+.xai-company-list li::before{content:'→';color:var(--xai);flex-shrink:0;font-weight:700;font-size:.78rem;}
+
+/* Validation Layout */
+.xai-validation-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.xai-metrics-box{background:var(--surface);border:1px solid rgba(244,63,94,.15);border-radius:16px;padding:28px;}
+.xai-metrics-box h3{font-family:'Instrument Serif',serif;font-size:1.1rem;margin-bottom:20px;}
+.xai-metric-bars{display:flex;flex-direction:column;gap:14px;}
+.xai-metric-row{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;}
+.xai-metric-label{font-size:.77rem;font-weight:600;color:var(--text);}
+.xai-metric-track{background:var(--surface2);border-radius:100px;height:8px;overflow:hidden;}
+.xai-metric-fill{height:100%;border-radius:100px;}
+.xai-metric-val{font-size:.73rem;font-weight:700;color:var(--muted);text-align:right;}
+.xai-val-items{display:flex;flex-direction:column;gap:14px;}
+.xai-val-item{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:18px;transition:border-color .2s;}
+.xai-val-item:hover{border-color:rgba(244,63,94,.2);}
+.xai-val-hdr{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+.xai-val-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.xai-val-title{font-size:.86rem;font-weight:700;}
+.xai-val-desc{font-size:.78rem;color:var(--muted);line-height:1.7;}
+
+/* Explanatory Document */
+.xai-exp-box{background:var(--bg);border:1px solid rgba(244,63,94,.15);border-radius:18px;padding:36px;max-width:900px;margin:0 auto;}
+.xai-exp-box h3{font-family:'Instrument Serif',serif;font-size:1.35rem;margin-bottom:20px;}
+.xai-exp-box p{font-size:.87rem;color:#9bafc9;line-height:1.85;margin-bottom:16px;}
+.xai-design-note{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px;margin-top:20px;}
+.xai-design-note h4{font-size:.78rem;font-weight:700;color:var(--xai);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;}
+.xai-design-note p{font-size:.78rem;color:var(--muted);line-height:1.72;margin-bottom:0;}
+
+@media(max-width:768px){
+  .bio-grid,.map-diagram,.artifact-grid,.rationale-grid,.vp-grid,.playground-box,.summary-grid{grid-template-columns:1fr;}
+  .afield.full{grid-column:1;}
+  .nav-links{display:none;}
+  .hero h1{font-size:2.6rem;}
+  .reflection-box,.artifact-box,.rationale-box{padding:22px 18px;}
+  .nn-comp-grid,.xai-tech-grid,.xai-validation-layout{grid-template-columns:1fr;}
+  .cost-bar-row{grid-template-columns:1fr;}
+  .mc-table{font-size:.75rem;}
+  .xai-metric-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ameer Hamza · Portfolio</div>
+  <div class="nav-links">
+    <a href="#bio">About</a>
+    <a href="#artifact1-start">Artifact 1</a>
+    <a href="#rationale">Classification</a>
+    <a href="#reflection1">Reflection 1</a>
+    <a href="#artifact2-start" class="nn-link">Artifact 2 — Neural Networks</a>
+    <a href="#nn-artifact-info" class="nn-link">NN Info</a>
+    <a href="#reflection2" class="nn-link">Reflection 2</a>
+    <a href="#artifact3-start" style="color:var(--llm);">Artifact 3 — LLM Training</a>
+    <a href="#artifact4-start" style="color:var(--xai);">Artifact 4 — XAI</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">AI/ML Professional Portfolio · AIML-501</div>
+  <h1>Ameer Hamza<br/><em>AI/ML Portfolio</em></h1>
+  <p class="hero-sub">A growing professional portfolio showcasing expertise in machine learning algorithms, neural networks, and applied AI concepts.</p>
+  <div class="hero-artifacts">
+    <a href="#artifact1-start" class="artifact-pill a1">📊 Artifact 1 — ML Algorithm Framework</a>
+    <a href="#artifact2-start" class="artifact-pill a2">🧠 Artifact 2 — Neural Network Components</a>
+    <a href="#artifact3-start" class="artifact-pill" style="background:rgba(232,121,249,.1);border-color:rgba(232,121,249,.25);color:var(--llm);">🚀 Artifact 3 — LLM Training &amp; Costs</a>
+    <a href="#artifact4-start" class="artifact-pill" style="background:rgba(244,63,94,.1);border-color:rgba(244,63,94,.25);color:var(--xai);">🔍 Artifact 4 — Explainable AI (XAI)</a>
+  </div>
+  <div class="hero-meta">
+    <div class="hmeta"><div class="hdot"></div><span>Student: <strong>Ameer Hamza</strong></span></div>
+    <div class="hmeta"><div class="hdot"></div><span>Instructor: <strong>Dr. Eskinder Belete</strong></span></div>
+    <div class="hmeta"><div class="hdot"></div><span>Course: <strong>AIML-501 · Model Development</strong></span></div>
+    <div class="hmeta"><div class="hdot"></div><span><strong>Indiana Wesleyan University · 2026</strong></span></div>
+  </div>
+  <div class="scroll-down">
+    <span>Scroll to explore</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="section bio-section" id="bio">
+  <div class="container">
+    <div class="sec-label">Professional Portfolio</div>
+    <div class="sec-title">About <span>Ameer Hamza</span></div>
+    <div class="bio-grid">
+      <div>
+        <div class="bio-avatar">AH</div>
+        <div class="bio-name">Ameer Hamza</div>
+        <div class="bio-role">AI/ML Graduate Student · Indiana Wesleyan University</div>
+        <p class="bio-text">I am a graduate student at Indiana Wesleyan University pursuing advanced studies in Artificial Intelligence and Machine Learning. My academic journey is driven by a deep belief that AI and ML have the power to transform industries, solve complex real-world problems, and drive innovation at scale — when applied responsibly and ethically.</p>
+        <p class="bio-text">I bring a unique perspective to data and technology: my background in gaming has sharpened my strategic thinking and problem-solving abilities, skills that directly translate to building and evaluating machine learning models. I am passionate about understanding how models are trained, how theoretical concepts connect to real-world datasets, and how AI systems can be optimized for performance and fairness.</p>
+        <p class="bio-text">My professional interests span technology, sports analytics, and data-driven decision making. My long-term goal is to build a career at the cutting edge of Artificial Intelligence — contributing to systems that are not only technically excellent but also socially responsible.</p>
+        <div class="bio-tags">
+          <span class="bio-tag">Machine Learning</span><span class="bio-tag">Deep Learning</span>
+          <span class="bio-tag">Neural Networks</span><span class="bio-tag">Generative AI</span>
+          <span class="bio-tag">Computer Vision</span><span class="bio-tag">NLP</span>
+          <span class="bio-tag">Sports Analytics</span><span class="bio-tag">Ethical AI</span>
+        </div>
+      </div>
+      <div>
+        <div class="value-prop-box">
+          <div class="vp-label">Personal Value Proposition</div>
+          <h3>What Makes Me Valuable</h3>
+          <p>I combine rigorous academic training in AI/ML with strong analytical thinking developed through years of strategic problem-solving. I approach every technical challenge with the mindset of both a builder and a critical thinker — asking not just "how does this work?" but "why does it matter and how can it be improved?"</p>
+          <p>My unique value lies in the intersection of technical competence, ethical awareness, and the ability to communicate complex AI concepts in clear, accessible ways — a skill increasingly sought in cross-functional teams.</p>
+          <div class="vp-items">
+            <div class="vp-item"><div class="vp-icon">🎯</div><span>Strong foundation in ML algorithms and neural networks with ability to select the right model for any problem type</span></div>
+            <div class="vp-item"><div class="vp-icon">🧠</div><span>Strategic thinker with proven problem-solving skills transferable to data analytics and model optimization</span></div>
+            <div class="vp-item"><div class="vp-icon">⚖️</div><span>Committed to responsible, ethical AI — understanding that technology must serve people, not replace human judgment</span></div>
+            <div class="vp-item"><div class="vp-icon">🚀</div><span>Rapidly growing expertise in deep learning and Generative AI — among the most in-demand areas of the field</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ARTIFACT 1 BANNER
+══════════════════════════════════════════ -->
+<div id="artifact1-start">
+  <section class="artifact-banner">
+    <div class="container">
+      <div class="artifact-banner-inner">
+        <div class="artifact-num">01</div>
+        <div>
+          <div class="abadge" style="background:rgba(91,143,255,.1);color:var(--sup);border:1px solid rgba(91,143,255,.2);">Artifact 1 · AIML-501</div>
+          <h2>ML Algorithm Visual Framework</h2>
+          <p>A comprehensive classification of 11 key machine learning algorithms by learning type, domain, and real-world use cases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+  <section class="section legend-section">
+    <div class="container">
+      <div class="sec-label">Color Guide</div>
+      <div class="sec-title">Reading This <span>Framework</span></div>
+      <div class="legend-grid">
+        <div class="legend-card"><div class="legend-icon" style="background:rgba(91,143,255,.1);">🔵</div><div><h4 style="color:var(--sup)">Supervised</h4><p>Learns from labeled training data.</p></div></div>
+        <div class="legend-card"><div class="legend-icon" style="background:rgba(179,136,255,.1);">🟣</div><div><h4 style="color:var(--unsup)">Unsupervised</h4><p>Discovers patterns in unlabeled data.</p></div></div>
+        <div class="legend-card"><div class="legend-icon" style="background:rgba(52,211,153,.1);">🟢</div><div><h4 style="color:var(--tab)">Tabular Data</h4><p>Structured rows and columns.</p></div></div>
+        <div class="legend-card"><div class="legend-icon" style="background:rgba(251,146,60,.1);">🟠</div><div><h4 style="color:var(--cv)">Computer Vision</h4><p>Image and video processing.</p></div></div>
+        <div class="legend-card"><div class="legend-icon" style="background:rgba(244,114,182,.1);">🩷</div><div><h4 style="color:var(--nlp)">NLP</h4><p>Text and language processing.</p></div></div>
+        <div class="legend-card"><div class="legend-icon" style="background:rgba(250,204,21,.1);">🟡</div><div><h4 style="color:var(--gen)">Generative AI</h4><p>Creates new content — images, text, audio.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ALGO CARDS -->
+  <section class="section algo-section">
+    <div class="container">
+      <div class="sec-label">The Framework</div>
+      <div class="sec-title">11 Key Machine Learning <span>Algorithms</span></div>
+      <div class="algo-grid">
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">01</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Linear Regression</div><div class="algo-desc">Models the relationship between input features and a continuous numerical output by fitting the best-fit line that minimizes sum of squared errors. Foundation of neural network mathematics.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">House price prediction</span><span class="uc">Sales forecasting</span><span class="uc">Risk assessment</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">02</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Decision Tree</div><div class="algo-desc">Classifies data by learning a hierarchy of if-then rules. Splits dataset at each node using Gini impurity or information gain until pure leaf nodes are reached. Highly interpretable.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Credit risk scoring</span><span class="uc">Medical diagnosis</span><span class="uc">Customer churn</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">03</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Random Forest</div><div class="algo-desc">Ensemble of hundreds of Decision Trees on random data subsets, aggregating predictions by majority vote. Dramatically reduces overfitting while improving accuracy.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Fraud detection</span><span class="uc">Disease prediction</span><span class="uc">Stock forecasting</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">04</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Gradient Boosting (XGBoost)</div><div class="algo-desc">Builds ensemble of weak learners sequentially — each new tree corrects residual errors of the previous using gradient descent. State-of-the-art on structured tabular data.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Kaggle competitions</span><span class="uc">Insurance pricing</span><span class="uc">Demand forecasting</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">05</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Support Vector Machine</div><div class="algo-desc">Finds optimal hyperplane maximizing margin between classes. Uses kernel functions for non-linearly separable data. Effective in high-dimensional spaces.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span><span class="dtag cv">Computer Vision</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Spam detection</span><span class="uc">Handwriting recognition</span><span class="uc">Bioinformatics</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">06</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Convolutional Neural Network</div><div class="algo-desc">Stacked convolutional layers automatically learn spatial feature hierarchies from raw pixel data. Powers virtually all modern computer vision systems.</div><div class="domain-tags"><span class="dtag cv">Computer Vision</span><span class="dtag gen">Generative AI</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Image classification</span><span class="uc">Object detection</span><span class="uc">Medical imaging</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">07</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Transformer (BERT / GPT)</div><div class="algo-desc">Processes entire sequences in parallel using self-attention. BERT for language understanding; GPT for generation. Foundation of all modern LLMs.</div><div class="domain-tags"><span class="dtag nlp">NLP</span><span class="dtag gen">Generative AI</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">ChatGPT / Claude</span><span class="uc">Translation</span><span class="uc">Code generation</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">08</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Generative Adversarial Network</div><div class="algo-desc">Generator and Discriminator in zero-sum adversarial training. Generator creates synthetic samples; Discriminator distinguishes real from fake.</div><div class="domain-tags"><span class="dtag cv">Computer Vision</span><span class="dtag gen">Generative AI</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Image synthesis</span><span class="uc">Super-resolution</span><span class="uc">Synthetic data</span></div></div>
+        <div class="algo-card supervised"><div class="algo-top"><span class="algo-num">09</span><span class="type-badge supervised">Supervised</span></div><div class="algo-name">Diffusion Model</div><div class="algo-desc">Learns to generate data by reversing a gradual noising process. Progressively denoises images step by step guided by text conditioning signals.</div><div class="domain-tags"><span class="dtag cv">Computer Vision</span><span class="dtag gen">Generative AI</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Stable Diffusion</span><span class="uc">DALL·E</span><span class="uc">Drug molecule design</span></div></div>
+        <div class="algo-card unsupervised"><div class="algo-top"><span class="algo-num">10</span><span class="type-badge unsupervised">Unsupervised</span></div><div class="algo-name">K-Means Clustering</div><div class="algo-desc">Partitions unlabeled data into k clusters by iteratively assigning each point to its nearest centroid until convergence. Discovers natural groupings.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Customer segmentation</span><span class="uc">Document clustering</span><span class="uc">Anomaly detection</span></div></div>
+        <div class="algo-card unsupervised"><div class="algo-top"><span class="algo-num">11</span><span class="type-badge unsupervised">Unsupervised</span></div><div class="algo-name">Principal Component Analysis</div><div class="algo-desc">Reduces high-dimensional data to fewer dimensions by identifying orthogonal axes of maximum variance. Universal preprocessing step across all ML domains.</div><div class="domain-tags"><span class="dtag tab">Tabular Data</span><span class="dtag cv">Computer Vision</span><span class="dtag nlp">NLP</span></div><div class="uc-label">Use Cases</div><div class="use-cases"><span class="uc">Face recognition</span><span class="uc">Gene expression</span><span class="uc">Data visualization</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="section map-section">
+    <div class="container">
+      <div class="sec-label">Visual Overview</div>
+      <div class="sec-title">Algorithm <span>Relationship Map</span></div>
+      <div class="map-diagram">
+        <div class="map-hdr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><h3>Grouped by Learning Type and Application Domain</h3></div>
+        <div class="map-cell sup"><h4 style="color:var(--sup)">● Supervised Learning</h4><ul><li>Linear Regression</li><li>Decision Tree</li><li>Random Forest</li><li>Gradient Boosting</li><li>SVM</li><li>CNN</li><li>Transformer (BERT/GPT)</li><li>GAN</li><li>Diffusion Model</li></ul></div>
+        <div class="map-cell unsup"><h4 style="color:var(--unsup)">● Unsupervised Learning</h4><ul><li>K-Means Clustering</li><li>Principal Component Analysis</li></ul></div>
+        <div class="map-cell tab"><h4 style="color:var(--tab)">● Tabular Data</h4><ul><li>Linear Regression</li><li>Decision Tree</li><li>Random Forest</li><li>Gradient Boosting</li><li>SVM</li><li>K-Means</li><li>PCA</li></ul></div>
+        <div class="map-cell cv"><h4 style="color:var(--cv)">● Computer Vision</h4><ul><li>CNN</li><li>GAN</li><li>Diffusion Model</li><li>SVM</li><li>PCA</li></ul></div>
+        <div class="map-cell nlp"><h4 style="color:var(--nlp)">● NLP</h4><ul><li>Transformer (BERT/GPT)</li><li>PCA (preprocessing)</li></ul></div>
+        <div class="map-cell gen"><h4 style="color:var(--gen)">● Generative AI</h4><ul><li>Transformer / GPT</li><li>GAN</li><li>Diffusion Model</li><li>CNN (hybrid generators)</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIFACT 1 INFO -->
+  <section class="section artifact-section">
+    <div class="container">
+      <div class="sec-label">Portfolio Artifact 1 — Information</div>
+      <div class="sec-title">Artifact <span>Documentation</span></div>
+      <div class="artifact-box">
+        <div class="artifact-header-label">Required Artifact Information — AIML-501 Portfolio</div>
+        <h2>ML Algorithms Visual Framework</h2><br/>
+        <div class="artifact-grid">
+          <div class="afield"><div class="afield-label">Title</div><p>Machine Learning Algorithm Visual Framework: A Comprehensive Classification of 11 Key AI/ML Algorithms by Learning Type, Application Domain, and Real-World Use Cases</p></div>
+          <div class="afield"><div class="afield-label">Introduction</div><p>A professional portfolio piece for AIML-501 presenting a visually structured framework to help practitioners and employers understand the landscape of machine learning algorithms — how they are categorized, where they are applied, and how they relate across the AI field.</p></div>
+          <div class="afield full"><div class="afield-label">Description</div><p>The framework covers 11 key ML algorithms spanning supervised and unsupervised learning, organized across four major domains: Tabular Data, Computer Vision, NLP, and Generative AI. Each entry includes learning type, applicable domains, plain-English explanation, and real-world use cases. Also includes a relationship map, classification rationale, and comprehensive reflection.</p></div>
+          <div class="afield"><div class="afield-label">Objective</div><p>To develop a clear, accurate, and visually compelling reference framework demonstrating mastery of key ML algorithm types and their practical applications — fulfilling course learning objectives while serving as a professional portfolio piece for potential employers.</p></div>
+          <div class="afield"><div class="afield-label">Process</div><p>Structured multi-step process: (1) reviewing course materials; (2) selecting 11 representative algorithms; (3) researching each algorithm's mechanism and real-world applications; (4) designing classification system; (5) building visual framework in HTML/CSS; (6) writing classification rationale and reflection.</p></div>
+          <div class="afield"><div class="afield-label">Tools and Technologies Used</div><p>HTML5, CSS3, JavaScript for visual design and animations; Google Fonts for typography; GitHub Pages for public portfolio hosting; course readings and AI/ML reference materials for content accuracy.</p></div>
+          <div class="afield full"><div class="afield-label">Value Proposition</div>
+            <div class="vp-grid">
+              <div class="vp-card"><h5>Unique Value</h5><p>Goes beyond a simple list — visually maps relationships between algorithms, explains classification reasoning, and positions every algorithm within both theoretical and practical real-world context.</p></div>
+              <div class="vp-card"><h5>Relevance</h5><p>Navigating the algorithm landscape is a core professional competency. This artifact directly demonstrates that ability and is relevant to any future role involving ML model selection, AI strategy, or data science.</p></div>
+            </div>
+          </div>
+          <div class="afield full"><div class="afield-label">References</div>
+            <ul class="refs-list">
+              <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep learning.</em> MIT Press.</li>
+              <li>Mitchell, T. M. (1997). <em>Machine learning.</em> McGraw-Hill.</li>
+              <li>Vaswani, A., et al. (2017). Attention is all you need. <em>Advances in Neural Information Processing Systems, 30,</em> 5998–6008.</li>
+              <li>Goodfellow, I., et al. (2014). Generative adversarial nets. <em>Advances in Neural Information Processing Systems, 27.</em></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RATIONALE -->
+  <section class="section rationale-section" id="rationale">
+    <div class="container">
+      <div class="sec-label">Explanation of Classification Process</div>
+      <div class="sec-title">Why I Classified Algorithms <span>This Way</span></div>
+      <div class="rationale-box">
+        <h2>Classification Rationale &amp; Critical Thinking</h2>
+        <p class="rationale-intro">Building this framework required deliberate decisions at three levels: learning type, application domain, and algorithm selection. Below is the explicit rationale for each major decision demonstrating the critical thinking behind the structure.</p>
+        <div class="rationale-grid">
+          <div class="r-item"><h4><span class="rbadge" style="background:rgba(91,143,255,.12);color:var(--sup);border:1px solid rgba(91,143,255,.2);">Supervised</span>Linear Regression</h4><p>Classified as supervised because it requires a labeled continuous target variable. Assigned to tabular data because inputs are structured numerical features. Included as Algorithm #1 because it underpins the mathematics of neural networks.</p></div>
+          <div class="r-item"><h4><span class="rbadge" style="background:rgba(91,143,255,.12);color:var(--sup);border:1px solid rgba(91,143,255,.2);">Supervised</span>Decision Tree &amp; Random Forest</h4><p>Both supervised tabular. Random Forest included as a distinct entry because it fundamentally changes the bias-variance tradeoff through ensemble aggregation — overcoming the core weakness of a single tree.</p></div>
+          <div class="r-item"><h4><span class="rbadge" style="background:rgba(91,143,255,.12);color:var(--sup);border:1px solid rgba(91,143,255,.2);">Supervised</span>SVM</h4><p>Placed across tabular and computer vision because SVMs were the dominant image classifier before CNNs and remain applicable in low-data CV scenarios — reflecting meaningful historical and practical cross-domain relevance.</p></div>
+          <div class="r-item"><h4><span class="rbadge" style="background:rgba(91,143,255,.12);color:var(--sup);border:1px solid rgba(91,143,255,.2);">Supervised</span>CNN &amp; Transformer</h4><p>CNN placed in CV and Generative AI because it forms the backbone of GAN generators. Transformer placed in NLP and Generative AI because BERT and GPT represent the same architecture applied to two distinct objectives.</p></div>
+          <div class="r-item"><h4><span class="rbadge" style="background:rgba(91,143,255,.12);color:var(--sup);border:1px solid rgba(91,143,255,.2);">Supervised</span>GAN &amp; Diffusion Model</h4><p>Both classified as supervised — correcting the common misconception that generative models are unsupervised. GANs use real/fake binary labels; Diffusion Models supervise the denoising process at each noise level.</p></div>
+          <div class="r-item"><h4><span class="rbadge" style="background:rgba(179,136,255,.12);color:var(--unsup);border:1px solid rgba(179,136,255,.2);">Unsupervised</span>K-Means &amp; PCA</h4><p>Both unsupervised — neither requires class labels. PCA placed across tabular, CV, and NLP because dimensionality reduction is universally applicable — reducing noise in tabular features, image pixel spaces, and word embeddings.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION 1 -->
+  <section class="section reflection-section" id="reflection1">
+    <div class="container">
+      <div class="sec-label">Artifact 1 — Portfolio Reflection</div>
+      <div class="sec-title">Learning Experience <span>&amp; Growth</span></div>
+      <div class="reflection-box">
+        <h2>Reflection on the ML Algorithms Framework</h2>
+        <div class="r-block"><h3><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>The Process I Used</h3><p>Creating this framework required a deliberate multi-stage process. I began by reviewing course materials on supervised and unsupervised learning, computer vision, NLP, and generative AI. I then identified 11 algorithms covering the full breadth of the ML landscape, researched each algorithm's mechanism and real-world deployment, designed the classification structure, built the visual framework in HTML/CSS, and finally wrote the classification rationale and reflection to document the thinking behind each decision.</p></div>
+        <div class="r-block"><h3><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Key Decisions Made</h3><p>Several decisions shaped the final framework. First, I chose to classify GANs and Diffusion Models as supervised — challenging the common assumption that generative models are unsupervised. Second, I placed PCA across three domains rather than one, because restricting it would have misrepresented its actual versatility. Third, I included Linear Regression as the starting point because it anchors the entire structure mathematically.</p></div>
+        <div class="r-block"><h3><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>What I Learned</h3><p>This assignment solidified my understanding of the supervised vs. unsupervised distinction — a difference that determines the entire training pipeline, evaluation methodology, and appropriate use case. I also gained a clearer grasp of why Generative AI represents a genuine paradigm shift: traditional ML algorithms optimize for prediction accuracy on existing distributions, whereas generative models learn to sample from and extend those distributions to produce novel outputs.</p></div>
+        <div class="r-block"><h3><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>How My Skills Developed</h3><p>Before this assignment, I could name these algorithms but could not confidently explain the reasoning behind choosing one over another. Building this framework changed that. I can now approach any ML problem and systematically ask: Is the data labeled? What domain is it from? What output is needed? This framework maps directly to those answers — one of the most practically valuable skills in the AI/ML profession.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ARTIFACT 2 — NEURAL NETWORKS
+══════════════════════════════════════════ -->
+<div id="artifact2-start">
+  <section class="artifact-banner" style="border-top:1px solid rgba(16,185,129,.15);border-bottom:1px solid rgba(16,185,129,.15);background:linear-gradient(135deg,rgba(16,185,129,.04),var(--surface));">
+    <div class="container">
+      <div class="artifact-banner-inner">
+        <div class="artifact-num" style="color:var(--nn);">02</div>
+        <div>
+          <div class="abadge" style="background:rgba(16,185,129,.1);color:var(--nn);border:1px solid rgba(16,185,129,.2);">Artifact 2 · AIML-501</div>
+          <h2 style="color:var(--text);">Neural Network Components</h2>
+          <p>A visual presentation of neural network structure, components, and functions — from input layer to output.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NN INTRO -->
+  <section class="section nn-hero" id="nn-intro">
+    <div class="nn-hero-bg"></div>
+    <div class="nn-hero-grid"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="sec-label nn">Neural Networks · Artifact 2</div>
+      <div class="sec-title" style="margin-bottom:20px;">Understanding <span class="nn">Neural Networks</span></div>
+      <p style="font-size:.95rem;color:var(--muted);max-width:700px;line-height:1.85;margin-bottom:40px;">Neural networks are computational systems inspired by the human brain. They consist of interconnected layers of neurons that process information, learn patterns from data, and make predictions. This artifact explores the six core components of neural networks — from the basic building blocks to the algorithms that optimize their performance.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 18px;font-size:.8rem;color:var(--nn);font-weight:600;">6 Core Components Explained</div>
+        <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 18px;font-size:.8rem;color:var(--nn);font-weight:600;">Interactive Architecture Diagram</div>
+        <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 18px;font-size:.8rem;color:var(--nn);font-weight:600;">Neural Network Playground Insights</div>
+        <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 18px;font-size:.8rem;color:var(--nn);font-weight:600;">Summary &amp; Key Takeaways</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NN DIAGRAM -->
+  <section class="section nn-diagram-section">
+    <div class="container">
+      <div class="sec-label nn">Architecture Diagram</div>
+      <div class="sec-title">Neural Network <span class="nn">Structure</span></div>
+      <div class="nn-diagram-wrap">
+        <div class="nn-diagram-title">Data Flow: Input → Hidden Layers → Output</div>
+        <div class="nn-diagram-sub">Each circle represents a neuron. Arrows represent weighted connections between neurons. Data flows left to right through the network.</div>
+
+        <!-- SVG DIAGRAM -->
+        <div class="nn-svg-wrap">
+          <svg width="860" height="320" viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="rgba(107,122,150,0.4)"/>
+              </marker>
+              <radialGradient id="ng-input" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5b8fff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#3b68cc" stop-opacity="0.7"/>
+              </radialGradient>
+              <radialGradient id="ng-hidden1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.7"/>
+              </radialGradient>
+              <radialGradient id="ng-hidden2" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#06d6a0" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#048a68" stop-opacity="0.7"/>
+              </radialGradient>
+              <radialGradient id="ng-output" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#facc15" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#ca8a04" stop-opacity="0.7"/>
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Background -->
+            <rect width="860" height="320" fill="rgba(6,8,16,0.0)" rx="16"/>
+
+            <!-- Layer Labels -->
+            <text x="100" y="24" text-anchor="middle" fill="#5b8fff" font-size="11" font-family="Bricolage Grotesque,sans-serif" font-weight="700" letter-spacing="1">INPUT LAYER</text>
+            <text x="310" y="24" text-anchor="middle" fill="#10b981" font-size="11" font-family="Bricolage Grotesque,sans-serif" font-weight="700" letter-spacing="1">HIDDEN LAYER 1</text>
+            <text x="540" y="24" text-anchor="middle" fill="#06d6a0" font-size="11" font-family="Bricolage Grotesque,sans-serif" font-weight="700" letter-spacing="1">HIDDEN LAYER 2</text>
+            <text x="750" y="24" text-anchor="middle" fill="#facc15" font-size="11" font-family="Bricolage Grotesque,sans-serif" font-weight="700" letter-spacing="1">OUTPUT LAYER</text>
+
+            <!-- Input → Hidden1 connections -->
+            <g stroke="rgba(91,143,255,0.18)" stroke-width="1" fill="none">
+              <line x1="122" y1="80" x2="288" y2="75"/><line x1="122" y1="80" x2="288" y2="130"/><line x1="122" y1="80" x2="288" y2="185"/><line x1="122" y1="80" x2="288" y2="240"/>
+              <line x1="122" y1="140" x2="288" y2="75"/><line x1="122" y1="140" x2="288" y2="130"/><line x1="122" y1="140" x2="288" y2="185"/><line x1="122" y1="140" x2="288" y2="240"/>
+              <line x1="122" y1="200" x2="288" y2="75"/><line x1="122" y1="200" x2="288" y2="130"/><line x1="122" y1="200" x2="288" y2="185"/><line x1="122" y1="200" x2="288" y2="240"/>
+              <line x1="122" y1="260" x2="288" y2="75"/><line x1="122" y1="260" x2="288" y2="130"/><line x1="122" y1="260" x2="288" y2="185"/><line x1="122" y1="260" x2="288" y2="240"/>
+            </g>
+
+            <!-- Hidden1 → Hidden2 connections -->
+            <g stroke="rgba(16,185,129,0.18)" stroke-width="1" fill="none">
+              <line x1="332" y1="75" x2="518" y2="100"/><line x1="332" y1="75" x2="518" y2="160"/><line x1="332" y1="75" x2="518" y2="220"/>
+              <line x1="332" y1="130" x2="518" y2="100"/><line x1="332" y1="130" x2="518" y2="160"/><line x1="332" y1="130" x2="518" y2="220"/>
+              <line x1="332" y1="185" x2="518" y2="100"/><line x1="332" y1="185" x2="518" y2="160"/><line x1="332" y1="185" x2="518" y2="220"/>
+              <line x1="332" y1="240" x2="518" y2="100"/><line x1="332" y1="240" x2="518" y2="160"/><line x1="332" y1="240" x2="518" y2="220"/>
+            </g>
+
+            <!-- Hidden2 → Output connections -->
+            <g stroke="rgba(6,214,160,0.18)" stroke-width="1" fill="none">
+              <line x1="562" y1="100" x2="728" y2="120"/><line x1="562" y1="100" x2="728" y2="200"/>
+              <line x1="562" y1="160" x2="728" y2="120"/><line x1="562" y1="160" x2="728" y2="200"/>
+              <line x1="562" y1="220" x2="728" y2="120"/><line x1="562" y1="220" x2="728" y2="200"/>
+            </g>
+
+            <!-- INPUT neurons -->
+            <g filter="url(#glow)">
+              <circle cx="122" cy="80" r="18" fill="url(#ng-input)" stroke="#5b8fff" stroke-width="1.5"/>
+              <circle cx="122" cy="140" r="18" fill="url(#ng-input)" stroke="#5b8fff" stroke-width="1.5"/>
+              <circle cx="122" cy="200" r="18" fill="url(#ng-input)" stroke="#5b8fff" stroke-width="1.5"/>
+              <circle cx="122" cy="260" r="18" fill="url(#ng-input)" stroke="#5b8fff" stroke-width="1.5"/>
+              <text x="122" y="85" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">x₁</text>
+              <text x="122" y="145" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">x₂</text>
+              <text x="122" y="205" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">x₃</text>
+              <text x="122" y="265" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">x₄</text>
+            </g>
+
+            <!-- HIDDEN LAYER 1 neurons -->
+            <g filter="url(#glow)">
+              <circle cx="310" cy="75" r="20" fill="url(#ng-hidden1)" stroke="#10b981" stroke-width="1.5"/>
+              <circle cx="310" cy="130" r="20" fill="url(#ng-hidden1)" stroke="#10b981" stroke-width="1.5"/>
+              <circle cx="310" cy="185" r="20" fill="url(#ng-hidden1)" stroke="#10b981" stroke-width="1.5"/>
+              <circle cx="310" cy="240" r="20" fill="url(#ng-hidden1)" stroke="#10b981" stroke-width="1.5"/>
+              <text x="310" y="80" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₁</text>
+              <text x="310" y="135" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₂</text>
+              <text x="310" y="190" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₃</text>
+              <text x="310" y="245" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₄</text>
+            </g>
+
+            <!-- HIDDEN LAYER 2 neurons -->
+            <g filter="url(#glow)">
+              <circle cx="540" cy="100" r="20" fill="url(#ng-hidden2)" stroke="#06d6a0" stroke-width="1.5"/>
+              <circle cx="540" cy="160" r="20" fill="url(#ng-hidden2)" stroke="#06d6a0" stroke-width="1.5"/>
+              <circle cx="540" cy="220" r="20" fill="url(#ng-hidden2)" stroke="#06d6a0" stroke-width="1.5"/>
+              <text x="540" y="105" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₅</text>
+              <text x="540" y="165" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₆</text>
+              <text x="540" y="225" text-anchor="middle" fill="white" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="600">h₇</text>
+            </g>
+
+            <!-- OUTPUT neurons -->
+            <g filter="url(#glow)">
+              <circle cx="750" cy="120" r="22" fill="url(#ng-output)" stroke="#facc15" stroke-width="1.5"/>
+              <circle cx="750" cy="200" r="22" fill="url(#ng-output)" stroke="#facc15" stroke-width="1.5"/>
+              <text x="750" y="125" text-anchor="middle" fill="#1a1200" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="700">ŷ₁</text>
+              <text x="750" y="205" text-anchor="middle" fill="#1a1200" font-size="9" font-family="Bricolage Grotesque,sans-serif" font-weight="700">ŷ₂</text>
+            </g>
+
+            <!-- Weight labels on connections -->
+            <text x="205" y="95" fill="rgba(107,122,150,0.7)" font-size="9" font-family="Bricolage Grotesque,sans-serif">w₁</text>
+            <text x="425" y="95" fill="rgba(107,122,150,0.7)" font-size="9" font-family="Bricolage Grotesque,sans-serif">w₂</text>
+            <text x="650" y="118" fill="rgba(107,122,150,0.7)" font-size="9" font-family="Bricolage Grotesque,sans-serif">w₃</text>
+
+            <!-- Data flow arrow label -->
+            <text x="430" y="300" text-anchor="middle" fill="rgba(107,122,150,0.6)" font-size="10" font-family="Bricolage Grotesque,sans-serif" letter-spacing="2">→  DATA FLOWS LEFT TO RIGHT  →</text>
+          </svg>
+        </div>
+
+        <!-- Flow labels -->
+        <div class="flow-labels">
+          <span class="flow-label input">Input Layer<br/><span style="font-weight:400;font-size:.7rem;">Raw features fed in</span></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-label hidden">Hidden Layer 1<br/><span style="font-weight:400;font-size:.7rem;">Feature extraction</span></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-label hidden">Hidden Layer 2<br/><span style="font-weight:400;font-size:.7rem;">Pattern combination</span></span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-label output">Output Layer<br/><span style="font-weight:400;font-size:.7rem;">Final prediction</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 COMPONENTS -->
+  <section class="section nn-components">
+    <div class="container">
+      <div class="sec-label nn">Core Components</div>
+      <div class="sec-title">6 Neural Network <span class="nn">Components</span></div>
+      <div class="nn-comp-grid">
+
+        <!-- 1. Layers -->
+        <div class="nn-comp-card">
+          <div class="nn-comp-icon">🗂️</div>
+          <div class="nn-comp-num">Component 01</div>
+          <div class="nn-comp-name">Layers</div>
+          <div class="nn-comp-def">Layers are the fundamental organizational units of a neural network. Every neural network consists of at least three types of layers: an input layer that receives raw data, one or more hidden layers that perform intermediate computations, and an output layer that produces the final prediction or classification.</div>
+          <div class="nn-comp-detail-label">How It Works</div>
+          <div class="nn-comp-detail">Each layer receives the output of the previous layer, applies a mathematical transformation, and passes the result forward. The input layer simply passes raw feature values into the network. Hidden layers extract increasingly abstract representations of the data — early hidden layers may detect simple patterns like edges in an image, while deeper layers detect complex concepts like faces. The output layer converts the final representation into the desired format — a class label, probability, or numerical value.</div>
+          <div class="nn-comp-detail-label">Types</div>
+          <div class="nn-comp-examples">
+            <span class="nn-ex">Input Layer</span>
+            <span class="nn-ex">Hidden Layers</span>
+            <span class="nn-ex">Output Layer</span>
+            <span class="nn-ex">Convolutional Layer</span>
+            <span class="nn-ex">Recurrent Layer</span>
+          </div>
+        </div>
+
+        <!-- 2. Neurons -->
+        <div class="nn-comp-card">
+          <div class="nn-comp-icon">⚡</div>
+          <div class="nn-comp-num">Component 02</div>
+          <div class="nn-comp-name">Neurons</div>
+          <div class="nn-comp-def">Neurons (also called nodes or units) are the individual computational elements of a neural network, inspired by biological neurons in the human brain. Each neuron receives one or more input signals, computes a weighted sum of those inputs, adds a bias term, and passes the result through an activation function to produce an output signal.</div>
+          <div class="nn-comp-detail-label">How It Works</div>
+          <div class="nn-comp-detail">Mathematically, a neuron computes: output = activation(Σ(weight × input) + bias). The bias allows the neuron to shift its activation threshold, giving the network more flexibility to learn complex patterns. A single neuron on its own is equivalent to logistic regression. The power of neural networks comes from connecting thousands of neurons in parallel and in depth, enabling the representation of highly complex, non-linear functions.</div>
+          <div class="nn-comp-detail-label">Key Properties</div>
+          <div class="nn-comp-examples">
+            <span class="nn-ex">Weighted sum</span>
+            <span class="nn-ex">Bias term</span>
+            <span class="nn-ex">Activation threshold</span>
+            <span class="nn-ex">Output signal</span>
+          </div>
+        </div>
+
+        <!-- 3. Weights -->
+        <div class="nn-comp-card">
+          <div class="nn-comp-icon">⚖️</div>
+          <div class="nn-comp-num">Component 03</div>
+          <div class="nn-comp-name">Weights</div>
+          <div class="nn-comp-def">Weights are the learnable numerical parameters of a neural network — the values that the network adjusts during training to improve its predictions. Each connection between two neurons has an associated weight that determines how strongly the output of one neuron influences the input of the next. Weights encode all the knowledge the network has learned from training data.</div>
+          <div class="nn-comp-detail-label">How It Works</div>
+          <div class="nn-comp-detail">At the start of training, weights are initialized randomly. During each training iteration, the network makes a prediction, compares it to the true label using a loss function, and then uses backpropagation to calculate how much each weight contributed to the error. An optimization algorithm then updates each weight slightly in the direction that reduces the error. This process repeats thousands of times across the training dataset until the weights converge on values that produce accurate predictions.</div>
+          <div class="nn-comp-detail-label">Key Concepts</div>
+          <div class="nn-comp-examples">
+            <span class="nn-ex">Random initialization</span>
+            <span class="nn-ex">Backpropagation</span>
+            <span class="nn-ex">Weight update</span>
+            <span class="nn-ex">Convergence</span>
+          </div>
+        </div>
+
+        <!-- 4. Activation Functions -->
+        <div class="nn-comp-card">
+          <div class="nn-comp-icon">📈</div>
+          <div class="nn-comp-num">Component 04</div>
+          <div class="nn-comp-name">Activation Functions</div>
+          <div class="nn-comp-def">Activation functions introduce non-linearity into the neural network, enabling it to learn and represent complex patterns that cannot be captured by any linear combination of inputs. Without activation functions, a neural network — regardless of how many layers it has — would be mathematically equivalent to a single linear transformation, severely limiting what it can learn.</div>
+          <div class="nn-comp-detail-label">How It Works</div>
+          <div class="nn-comp-detail">After a neuron computes its weighted sum, the activation function transforms that value before passing it to the next layer. ReLU (Rectified Linear Unit) outputs zero for negative inputs and the input itself for positive inputs — simple but highly effective. Sigmoid squashes values to between 0 and 1, useful for binary classification outputs. Softmax converts a vector of values into a probability distribution across multiple classes, ideal for multi-class output layers.</div>
+          <div class="nn-comp-detail-label">Common Functions</div>
+          <div class="nn-comp-examples">
+            <span class="nn-ex">ReLU</span>
+            <span class="nn-ex">Sigmoid</span>
+            <span class="nn-ex">Softmax</span>
+            <span class="nn-ex">Tanh</span>
+            <span class="nn-ex">Leaky ReLU</span>
+          </div>
+        </div>
+
+        <!-- 5. Loss Functions -->
+        <div class="nn-comp-card">
+          <div class="nn-comp-icon">🎯</div>
+          <div class="nn-comp-num">Component 05</div>
+          <div class="nn-comp-name">Loss Functions</div>
+          <div class="nn-comp-def">A loss function (also called a cost function or objective function) measures how far the network's predictions are from the true target values. It produces a single numerical score — the loss — that quantifies the model's error on a given batch of training data. The entire training process is aimed at minimizing this loss value over time.</div>
+          <div class="nn-comp-detail-label">How It Works</div>
+          <div class="nn-comp-detail">After the network produces a prediction, the loss function compares it to the ground truth label and computes an error score. Mean Squared Error (MSE) is commonly used for regression problems — it calculates the average squared difference between predicted and actual values. Cross-Entropy Loss is used for classification — it penalizes confident wrong predictions more severely than uncertain ones. The loss value is then used by the optimizer via backpropagation to update the network's weights.</div>
+          <div class="nn-comp-detail-label">Common Functions</div>
+          <div class="nn-comp-examples">
+            <span class="nn-ex">Mean Squared Error</span>
+            <span class="nn-ex">Cross-Entropy Loss</span>
+            <span class="nn-ex">Binary Cross-Entropy</span>
+            <span class="nn-ex">Huber Loss</span>
+          </div>
+        </div>
+
+        <!-- 6. Optimization Algorithms -->
+        <div class="nn-comp-card">
+          <div class="nn-comp-icon">🔧</div>
+          <div class="nn-comp-num">Component 06</div>
+          <div class="nn-comp-name">Optimization Algorithms</div>
+          <div class="nn-comp-def">Optimization algorithms are the methods used to update the network's weights during training in order to minimize the loss function. They define how the weight adjustments are calculated and applied after each training step. The choice of optimizer significantly affects training speed, stability, and the final performance of the model.</div>
+          <div class="nn-comp-detail-label">How It Works</div>
+          <div class="nn-comp-detail">Gradient Descent is the foundational optimization approach — it calculates the gradient (direction of steepest increase) of the loss function with respect to each weight, and then moves each weight in the opposite direction to decrease the loss. The learning rate controls how large each step is. Adam (Adaptive Moment Estimation) improves on basic gradient descent by maintaining adaptive learning rates for each parameter and using momentum to accelerate training. Adam is the most widely used optimizer in modern deep learning.</div>
+          <div class="nn-comp-detail-label">Common Optimizers</div>
+          <div class="nn-comp-examples">
+            <span class="nn-ex">Gradient Descent</span>
+            <span class="nn-ex">SGD</span>
+            <span class="nn-ex">Adam</span>
+            <span class="nn-ex">RMSprop</span>
+            <span class="nn-ex">AdaGrad</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUND FINDINGS -->
+  <section class="section playground-section">
+    <div class="container">
+      <div class="sec-label nn">Neural Network Playground</div>
+      <div class="sec-title">Hands-On <span class="nn">Exploration</span></div>
+      <div class="playground-box">
+        <div>
+          <h3>Experimenting with the Neural Network Playground</h3>
+          <p>Using the TensorFlow Neural Network Playground (playground.tensorflow.org), I experimented with different data types, noise levels, features, and neuron layer configurations to observe how they affect training and model performance.</p>
+          <p>The playground provided an immediate, visual way to connect the theoretical components of neural networks to their practical effects — transforming abstract concepts into observable behaviors.</p>
+        </div>
+        <div class="playground-findings">
+          <div class="finding"><div class="finding-icon">🗂️</div><p><strong style="color:var(--nn);">More layers</strong> enabled the network to classify non-linear data (spiral patterns) that a single layer could not separate — demonstrating why deep networks are needed for complex tasks.</p></div>
+          <div class="finding"><div class="finding-icon">⚡</div><p><strong style="color:var(--nn);">More neurons per layer</strong> increased model capacity and reduced training error, but too many neurons with too little data led to overfitting — the model memorized training data instead of generalizing.</p></div>
+          <div class="finding"><div class="finding-icon">📈</div><p><strong style="color:var(--nn);">ReLU activation</strong> consistently trained faster and reached lower loss values compared to Sigmoid — especially in deeper networks, where Sigmoid suffered from vanishing gradient problems.</p></div>
+          <div class="finding"><div class="finding-icon">🔧</div><p><strong style="color:var(--nn);">Higher learning rates</strong> initially converged faster but caused instability and oscillation around the minimum, while smaller learning rates produced smoother, more reliable convergence.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY SLIDE -->
+  <section class="section summary-section">
+    <div class="container">
+      <div class="sec-label nn">Summary Slide</div>
+      <div class="sec-title">Key <span class="nn">Insights &amp; Takeaways</span></div>
+      <div class="summary-box">
+        <h2>Why Visualizing Neural Networks Matters</h2>
+        <p class="sum-sub">Neural networks are often treated as black boxes — visualizing their components transforms them from opaque systems into understandable, interpretable tools.</p>
+        <div class="summary-grid">
+          <div class="sum-card"><h4>Structure Enables Learning</h4><p>The layered architecture — input, hidden, output — allows neural networks to build increasingly abstract representations of data, enabling them to solve problems no single layer could handle.</p></div>
+          <div class="sum-card"><h4>Weights Are Knowledge</h4><p>All the knowledge a neural network acquires from training data is encoded in its weights. Training is the process of discovering the right set of weights through iterative error correction.</p></div>
+          <div class="sum-card"><h4>Components Are Interdependent</h4><p>No single component works in isolation. The activation function, loss function, and optimizer must all be chosen to work together — poor choices in any one component degrade the entire system.</p></div>
+        </div>
+        <div class="sum-insight">
+          <h4>Key Insight from This Exercise</h4>
+          <p>Creating this visual framework revealed that neural networks are not magical black boxes — they are precise, modular systems built from well-defined mathematical components. Each layer performs a specific transformation, each neuron computes a specific function, each weight encodes a specific learned relationship, and each optimizer follows a specific mathematical strategy. Understanding these components individually is the first step toward building, debugging, and improving neural network models in real-world AI applications. This understanding directly connects to why deep learning has become the dominant paradigm across computer vision, NLP, and generative AI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIFACT 2 INFO -->
+  <section class="section artifact-section" id="nn-artifact-info">
+    <div class="container">
+      <div class="sec-label nn">Portfolio Artifact 2 — Information</div>
+      <div class="sec-title">Artifact 2 <span class="nn">Documentation</span></div>
+      <div class="artifact-box nn-box">
+        <div class="artifact-header-label nn">Required Artifact Information — AIML-501 Portfolio · Artifact 2</div>
+        <h2>Neural Network Components Visual Presentation</h2><br/>
+        <div class="artifact-grid">
+          <div class="afield"><div class="afield-label nn">Title</div><p>Neural Network Components: A Visual Presentation of Layers, Neurons, Weights, Activation Functions, Loss Functions, and Optimization Algorithms</p></div>
+          <div class="afield"><div class="afield-label nn">Introduction</div><p>This artifact is the second portfolio entry for AIML-501: Model Development. It presents a visual and explanatory framework for understanding the six core components that make up a neural network — designed to make complex deep learning concepts accessible, interpretable, and practically meaningful for students, practitioners, and employers.</p></div>
+          <div class="afield full"><div class="afield-label nn">Description</div><p>The artifact includes: (1) a custom SVG neural network architecture diagram showing data flow from input through hidden layers to output; (2) detailed explanations of all six required neural network components — layers, neurons, weights, activation functions, loss functions, and optimization algorithms; (3) documented findings from hands-on experimentation with the Neural Network Playground; and (4) a summary slide outlining the key insights gained from visualizing neural network architecture. Each component is explained with both a definition and a description of how it functions within the larger network system.</p></div>
+          <div class="afield"><div class="afield-label nn">Objective</div><p>To clearly define, describe, and visually illustrate the six core components of neural networks — demonstrating the ability to simplify complex AI concepts for a professional audience. This artifact showcases a different dimension of AI/ML expertise than Artifact 1 (algorithm classification), enhancing the breadth of the professional portfolio.</p></div>
+          <div class="afield"><div class="afield-label nn">Process</div><p>The artifact was developed through: (1) reviewing neural network resources and course materials; (2) experimenting with the Neural Network Playground to observe real-time effects of layers, neurons, activation functions, and learning rates; (3) researching each of the six components in depth; (4) designing and coding a custom SVG architecture diagram; (5) writing detailed explanations for each component; and (6) creating a summary slide synthesizing the key insights.</p></div>
+          <div class="afield"><div class="afield-label nn">Tools and Technologies Used</div><p>HTML5 and CSS3 for visual presentation design; SVG (Scalable Vector Graphics) for the custom neural network architecture diagram; JavaScript for interactive features; Neural Network Playground (playground.tensorflow.org) for hands-on experimentation; Google Fonts for professional typography; GitHub Pages for portfolio hosting.</p></div>
+          <div class="afield full"><div class="afield-label nn">Value Proposition</div>
+            <div class="vp-grid">
+              <div class="vp-card"><h5>Unique Value</h5><p>This artifact goes beyond a textbook description of neural networks — it combines a custom-built architectural diagram, component-level explanations grounded in practical experimentation, and synthesis-level insights. The result is a reference that is both technically accurate and genuinely accessible, demonstrating the ability to bridge theory and practice.</p></div>
+              <div class="vp-card"><h5>Relevance</h5><p>Neural networks are the foundation of modern AI — powering everything from image recognition to large language models. Understanding their components is essential for any AI/ML practitioner. This artifact demonstrates that foundational competency directly, making it relevant to roles in deep learning engineering, AI research, data science, and technical communication.</p></div>
+            </div>
+          </div>
+          <div class="afield full"><div class="afield-label nn">References</div>
+            <ul class="refs-list">
+              <li>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep learning.</em> MIT Press.</li>
+              <li>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <em>Nature, 521</em>(7553), 436–444. https://doi.org/10.1038/nature14539</li>
+              <li>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). Learning representations by back-propagating errors. <em>Nature, 323</em>(6088), 533–536.</li>
+              <li>Kingma, D. P., &amp; Ba, J. (2015). Adam: A method for stochastic optimization. <em>International Conference on Learning Representations (ICLR).</em></li>
+              <li>Nair, V., &amp; Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. <em>Proceedings of the 27th International Conference on Machine Learning,</em> 807–814.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION 2 -->
+  <section class="section reflection-section" id="reflection2">
+    <div class="container">
+      <div class="sec-label nn">Artifact 2 — Portfolio Reflection</div>
+      <div class="sec-title">Learning Experience <span class="nn">&amp; Neural Network Insights</span></div>
+      <div class="reflection-box nn-ref">
+        <h2>Reflection on the Neural Network Components Artifact</h2>
+        <div class="r-block"><h3 class="nn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--nn)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>The Process I Used</h3><p>Building this artifact required a different kind of thinking than the ML Algorithms Framework. Rather than classifying algorithms across a broad landscape, I had to go deep into the internal mechanics of a single system. I began by reviewing course resources on neural network architecture, then moved to hands-on experimentation in the Neural Network Playground to observe how changes to layers, neurons, activation functions, and learning rates affected model behavior in real time. I then translated those observations into detailed written explanations for each of the six components, designed the SVG architecture diagram from scratch, and synthesized my findings into the summary slide.</p></div>
+        <div class="r-block"><h3 class="nn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--nn)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Key Decisions Made</h3><p>The most significant decision was how to explain each component — not just as an isolated definition, but in terms of its role within the system and how it interacts with the other components. For example, simply defining the loss function as "a measure of error" would be accurate but incomplete without explaining how it connects to the optimizer through backpropagation. I chose to write each explanation in two parts: what it is, and how it actually works within the training loop. This approach produced much more useful explanations than definitions alone.</p></div>
+        <div class="r-block"><h3 class="nn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--nn)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Challenges I Overcame</h3><p>The most challenging aspect was explaining weights and optimization together without the explanation becoming circular. Weights are updated by the optimizer, the optimizer uses the loss function, the loss function depends on the network's predictions, and predictions depend on the weights. Explaining this cycle in a linear, step-by-step written format required careful sequencing. I resolved this by explaining the forward pass (input → prediction) and backward pass (loss → weight update) as two clearly distinct phases of the training loop, which made the circular dependency understandable rather than confusing.</p></div>
+        <div class="r-block"><h3 class="nn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--nn)" stroke-width="2.5"><line x1="12" y1="2" x2="12" y2="6"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="18" x2="12" y2="22"/></svg>What I Learned</h3><p>The Neural Network Playground was unexpectedly educational. Seeing the decision boundary update in real time as I changed the number of neurons or switched from Sigmoid to ReLU made abstract mathematical concepts immediately tangible. I observed firsthand that more layers do not always mean better performance — with insufficient data or too high a learning rate, additional complexity led to unstable training or overfitting. This directly reinforced the course concept that model architecture choices and hyperparameter tuning are as important as choosing the right algorithm type.</p></div>
+        <div class="r-block"><h3 class="nn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--nn)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>How My Skills Developed</h3><p>This artifact developed a qualitatively different skill set than Artifact 1. Where the first artifact built my ability to navigate the broad landscape of ML algorithms, this one built my ability to go inside a single model and understand its mechanics at a component level. Together, these two artifacts represent complementary competencies — breadth and depth — that are both essential for professional AI/ML practice. Moving forward, I intend to apply this component-level understanding when implementing and debugging neural network models in future assignments, using the knowledge of how weights, activation functions, and optimizers interact to make more informed decisions about architecture choices and troubleshooting strategies.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ARTIFACT 3 — LLM TRAINING & RESOURCE COSTS
+══════════════════════════════════════════ -->
+<div id="artifact3-start">
+  <section class="artifact-banner" style="border-top:1px solid rgba(232,121,249,.15);border-bottom:1px solid rgba(232,121,249,.15);background:linear-gradient(135deg,rgba(232,121,249,.04),var(--surface));">
+    <div class="container">
+      <div class="artifact-banner-inner">
+        <div class="artifact-num" style="color:var(--llm);">03</div>
+        <div>
+          <div class="abadge" style="background:rgba(232,121,249,.1);color:var(--llm);border:1px solid rgba(232,121,249,.2);">Artifact 3 · AIML-501</div>
+          <h2>Training Generative AI LLMs: Process &amp; Resource Costs</h2>
+          <p>A detailed infographic illustrating the key steps in training large language models and their associated resource costs — with real data from GPT-4, Claude, Gemini, and LLaMA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" style="padding:80px 0 40px;">
+    <div class="container">
+      <div class="sec-label llm">Artifact 3 · Generative AI LLMs</div>
+      <div class="sec-title">The True Cost of Training <span class="llm">Large Language Models</span></div>
+      <p style="font-size:.95rem;color:var(--muted);max-width:760px;line-height:1.85;margin-bottom:36px;">Training a frontier large language model like GPT-4, Claude, Gemini, or LLaMA is one of the most resource-intensive engineering endeavors in human history. It requires massive datasets, thousands of specialized GPUs, enormous energy consumption, months of continuous computation, and hundreds of millions of dollars. This artifact maps the entire process — from raw data collection to deployment — and quantifies the real costs at each stage using publicly available data.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="background:rgba(232,121,249,.08);border:1px solid rgba(232,121,249,.2);border-radius:10px;padding:10px 16px;font-size:.78rem;color:var(--llm);font-weight:600;">8-Step Training Process</div>
+        <div style="background:rgba(232,121,249,.08);border:1px solid rgba(232,121,249,.2);border-radius:10px;padding:10px 16px;font-size:.78rem;color:var(--llm);font-weight:600;">4 Resource Categories</div>
+        <div style="background:rgba(232,121,249,.08);border:1px solid rgba(232,121,249,.2);border-radius:10px;padding:10px 16px;font-size:.78rem;color:var(--llm);font-weight:600;">Real Cost Data: GPT-4, Claude, Gemini, LLaMA</div>
+        <div style="background:rgba(232,121,249,.08);border:1px solid rgba(232,121,249,.2);border-radius:10px;padding:10px 16px;font-size:.78rem;color:var(--llm);font-weight:600;">Model Comparison Chart</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING PROCESS STEPS -->
+  <section class="section" style="padding:20px 0 80px;">
+    <div class="container">
+      <div class="sec-label llm">Step-by-Step Process</div>
+      <div class="sec-title">How LLMs Are Trained: <span class="llm">8 Key Stages</span></div>
+      <div class="training-steps">
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">1</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 1 · Data Foundation</div>
+            <div class="tstep-title">Data Collection &amp; Curation</div>
+            <div class="tstep-desc">The training pipeline begins with assembling a massive, diverse dataset from sources including web crawls (Common Crawl), digitized books, academic papers, code repositories, Wikipedia, and licensed content. GPT-4 is estimated to have trained on over 1 trillion tokens of text data. Claude models use Constitutional AI datasets with curated safety-oriented examples. The raw data is then filtered to remove duplicates, toxic content, personally identifiable information, and low-quality text. Data quality has a greater impact on model performance than raw quantity — poor data leads to unreliable outputs regardless of model size.</div>
+            <div class="tstep-resource">
+              <span class="tres">Common Crawl (petabytes)</span><span class="tres">Books &amp; academic papers</span><span class="tres">Code repositories</span><span class="tres">Wikipedia</span><span class="tres">~1 trillion+ tokens</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">2</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 2 · Data Processing</div>
+            <div class="tstep-title">Data Preprocessing &amp; Tokenization</div>
+            <div class="tstep-desc">Raw text is cleaned, deduplicated, and converted into tokens — numerical representations of words or subword units — using algorithms like Byte-Pair Encoding (BPE). OpenAI's GPT models use the tiktoken library; Anthropic uses a proprietary tokenizer. Tokenization ensures the model receives standardized numerical inputs rather than raw characters. The tokenized dataset is then split into training, validation, and test sets. This stage also involves data parallelization — distributing the dataset across thousands of GPUs so that different portions of the data are processed simultaneously during training.</div>
+            <div class="tstep-resource">
+              <span class="tres">Byte-Pair Encoding (BPE)</span><span class="tres">Deduplication pipelines</span><span class="tres">Train/val/test split</span><span class="tres">Data parallelization</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">3</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 3 · Infrastructure</div>
+            <div class="tstep-title">Compute Infrastructure Setup</div>
+            <div class="tstep-desc">Training frontier LLMs requires assembling a dedicated supercomputer cluster of thousands of specialized AI accelerators. GPT-4 was reportedly trained on approximately 25,000 NVIDIA A100 GPUs running continuously for 90–100 days. Microsoft built a dedicated Azure supercomputer with over 10,000 GPUs exclusively for OpenAI. Google trained Gemini Ultra on its proprietary TPU v4 pods. A single NVIDIA H100 GPU costs $25,000–$40,000, meaning a cluster of 1,000 GPUs represents $25–40 million in hardware alone before accounting for networking, cooling, and facility costs. High-speed interconnects (NVLink, InfiniBand) are essential to synchronize gradient updates across thousands of GPUs efficiently.</div>
+            <div class="tstep-resource">
+              <span class="tres">25,000 NVIDIA A100 GPUs (GPT-4)</span><span class="tres">Google TPU v4 pods (Gemini)</span><span class="tres">$25K–$40K per H100 GPU</span><span class="tres">InfiniBand networking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">4</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 4 · Pre-Training</div>
+            <div class="tstep-title">Pre-Training (Next-Token Prediction)</div>
+            <div class="tstep-desc">The core training phase uses self-supervised learning — the model learns to predict the next token in a sequence, exposing it to the statistical patterns of human language at massive scale. For each training step, the model generates a prediction, computes the cross-entropy loss against the true next token, and uses backpropagation to update billions of parameters. GPT-4 is estimated to have 1.76 trillion parameters (mixture-of-experts architecture). LLaMA 3 405B has 405 billion parameters. This process is repeated across trillions of tokens, with the optimizer (typically Adam) adjusting the learning rate throughout training. The total compute for GPT-4 pre-training is estimated at 2.1 × 10²⁵ floating-point operations.</div>
+            <div class="tstep-resource">
+              <span class="tres">Self-supervised learning</span><span class="tres">Cross-entropy loss</span><span class="tres">Adam optimizer</span><span class="tres">2.1×10²⁵ FLOPs (GPT-4)</span><span class="tres">Weeks to months runtime</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">5</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 5 · Alignment</div>
+            <div class="tstep-title">Supervised Fine-Tuning (SFT) &amp; Alignment</div>
+            <div class="tstep-desc">After pre-training, the raw model is capable but not yet aligned with human preferences. Supervised Fine-Tuning (SFT) trains the model on curated human-written instruction-response pairs to teach it to follow instructions helpfully. Anthropic's Claude uses a unique Constitutional AI (CAI) approach — the model critiques and revises its own outputs based on a set of principles before human feedback is incorporated. OpenAI uses Reinforcement Learning from Human Feedback (RLHF), where human raters rank multiple model responses, and a separate reward model learns to predict human preferences. These techniques significantly improve usefulness, safety, and factual accuracy.</div>
+            <div class="tstep-resource">
+              <span class="tres">Supervised Fine-Tuning</span><span class="tres">RLHF (OpenAI)</span><span class="tres">Constitutional AI (Anthropic)</span><span class="tres">Human preference data</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">6</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 6 · Reinforcement Learning</div>
+            <div class="tstep-title">RLHF &amp; Safety Training</div>
+            <div class="tstep-desc">Reinforcement Learning from Human Feedback (RLHF) uses the reward model trained on human rankings to further optimize the language model using Proximal Policy Optimization (PPO). The model is rewarded for generating responses that human evaluators prefer and penalized for unsafe, inaccurate, or unhelpful outputs. This stage is computationally lighter than pre-training but requires large volumes of human annotation work — OpenAI, Anthropic, and Google employ thousands of human raters for this process. Safety evaluations, red-teaming (deliberately attempting to elicit harmful outputs), and bias testing are also performed at this stage before the model is considered ready for deployment.</div>
+            <div class="tstep-resource">
+              <span class="tres">PPO algorithm</span><span class="tres">Reward model training</span><span class="tres">Human annotation teams</span><span class="tres">Red-teaming</span><span class="tres">Safety evaluations</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">7</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 7 · Evaluation</div>
+            <div class="tstep-title">Evaluation &amp; Benchmarking</div>
+            <div class="tstep-desc">Before deployment, models are evaluated across standardized benchmarks to measure capability across reasoning, knowledge, coding, and safety. Common benchmarks include MMLU (Massive Multitask Language Understanding — 57 academic subjects), HumanEval (coding), HellaSwag (commonsense reasoning), TruthfulQA (factual accuracy), and BBH (Big-Bench Hard). GPT-4 scored 86.4% on MMLU; Gemini Ultra scored 90.0%, the first model to exceed human expert performance on this benchmark. Models failing safety evaluations are returned for additional alignment training before proceeding. This phase also includes internal user studies and A/B testing with limited user groups.</div>
+            <div class="tstep-resource">
+              <span class="tres">MMLU benchmark</span><span class="tres">HumanEval (coding)</span><span class="tres">TruthfulQA</span><span class="tres">Internal red-teaming</span><span class="tres">A/B user studies</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tstep">
+          <div class="tstep-num"><div class="tstep-circle">8</div></div>
+          <div class="tstep-content">
+            <div class="tstep-tag">Stage 8 · Deployment</div>
+            <div class="tstep-title">Deployment &amp; Inference Infrastructure</div>
+            <div class="tstep-desc">Deploying a frontier LLM at scale requires a separate and ongoing infrastructure investment. The model is served via API endpoints across distributed data center clusters. Inference (generating responses) requires dedicated GPU/TPU fleets — inference accounts for over 80% of AI's total ongoing electricity consumption. ChatGPT processes over 10 million queries per day, each consuming approximately 0.3 watt-hours of energy on current hardware. Microsoft's Azure data centers in Iowa use 11.5 million gallons of water per month for cooling AI inference servers. Continuous monitoring, content filtering, and model updates (fine-tuning on new data) are performed post-deployment to maintain quality and safety.</div>
+            <div class="tstep-resource">
+              <span class="tres">API endpoint infrastructure</span><span class="tres">0.3 Wh per query (GPT-4o)</span><span class="tres">80% of AI electricity = inference</span><span class="tres">Continuous monitoring</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCE COST CARDS -->
+  <section class="section" style="padding:0 0 80px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-top:80px;">
+    <div class="container">
+      <div class="sec-label llm">Resource Categories</div>
+      <div class="sec-title">4 Primary Resource <span class="llm">Cost Categories</span></div>
+      <div class="resource-grid">
+
+        <div class="res-card">
+          <div class="res-icon">🗄️</div>
+          <div class="res-name">Data Acquisition</div>
+          <div class="res-desc">Assembling, licensing, and curating the training corpus. Includes web crawl infrastructure, data licensing fees, annotation labor, and quality filtering pipelines. High-quality curated data is among the most valuable and expensive assets in AI development.</div>
+          <div class="res-stat"><strong>GPT-4 Training Tokens</strong>~1 trillion+ tokens of curated text</div>
+          <div class="res-stat"><strong>Human Annotation Cost</strong>Hundreds of millions in labeler fees</div>
+          <div class="res-stat"><strong>Data Licensing</strong>Licensing deals with publishers &amp; news orgs</div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-icon">⚡</div>
+          <div class="res-name">Compute Power</div>
+          <div class="res-desc">The largest single cost category — thousands of NVIDIA GPUs or Google TPUs running at full capacity for months. Hardware acquisition and cloud rental costs dominate total training budgets, accounting for 47–65% of total training cost.</div>
+          <div class="res-stat"><strong>GPT-4 GPU Cluster</strong>~25,000 NVIDIA A100 GPUs × 90–100 days</div>
+          <div class="res-stat"><strong>Hardware Acquisition Cost</strong>~$800M to acquire GPT-4 training hardware</div>
+          <div class="res-stat"><strong>Amortized Compute Cost</strong>GPT-4: ~$40M · Gemini Ultra: ~$30M</div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-icon">🔋</div>
+          <div class="res-name">Energy Consumption</div>
+          <div class="res-desc">Training large models consumes electricity equivalent to the annual consumption of hundreds of homes. Data center cooling (water usage) adds further environmental cost. Energy represents 2–6% of total amortized training cost but has significant environmental implications.</div>
+          <div class="res-stat"><strong>GPT-3 Training Energy</strong>~1,287 MWh · 502 tons of CO₂</div>
+          <div class="res-stat"><strong>GPT-4 Training Energy (est.)</strong>~51,000–62,000 MWh (40–48× GPT-3)</div>
+          <div class="res-stat"><strong>Inference Energy</strong>~0.3 Wh per GPT-4o query</div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-icon">⏱️</div>
+          <div class="res-name">Time</div>
+          <div class="res-desc">Training runs span weeks to months of continuous 24/7 computation. Time directly multiplies compute and energy costs. Faster training requires more parallel hardware. The full development cycle — including experiments, fine-tuning, and evaluation — adds months to the timeline beyond the core training run.</div>
+          <div class="res-stat"><strong>GPT-4 Pre-Training</strong>~90–100 days continuous GPU runtime</div>
+          <div class="res-stat"><strong>Full Development Cycle</strong>12–24 months from start to deployment</div>
+          <div class="res-stat"><strong>Staff Cost (R&amp;D)</strong>29–49% of total development cost</div>
+        </div>
+
+      </div>
+
+      <!-- COST BREAKDOWN CHART -->
+      <div class="cost-viz">
+        <h3>Where the Money Goes: GPT-4 Development Cost Breakdown</h3>
+        <p>Based on research published in "The Rising Costs of Training Frontier AI Models" (Cottier et al., 2024). Percentages reflect amortized total development cost including R&amp;D staff.</p>
+        <div class="cost-bars">
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Computing Hardware</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:60%;background:linear-gradient(90deg,var(--llm),var(--llm2));"></div></div>
+            <div class="cost-bar-pct">47–65%</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">R&amp;D Staff &amp; Salaries</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:40%;background:linear-gradient(90deg,var(--sup),#38bdf8);"></div></div>
+            <div class="cost-bar-pct">29–49%</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Server Components</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:19%;background:linear-gradient(90deg,var(--nn),var(--nn2));"></div></div>
+            <div class="cost-bar-pct">15–22%</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Network Interconnect</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:11%;background:linear-gradient(90deg,var(--cv),var(--gen));"></div></div>
+            <div class="cost-bar-pct">9–13%</div>
+          </div>
+          <div class="cost-bar-row">
+            <div class="cost-bar-label">Energy Consumption</div>
+            <div class="cost-bar-track"><div class="cost-bar-fill" style="width:4%;background:linear-gradient(90deg,var(--gen),#fb923c);"></div></div>
+            <div class="cost-bar-pct">2–6%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL COMPARISON TABLE -->
+  <section class="section" style="padding:80px 0;">
+    <div class="container">
+      <div class="sec-label llm">Specific Model Examples</div>
+      <div class="sec-title">Real Training Data: <span class="llm">GPT-4, Claude, Gemini &amp; LLaMA</span></div>
+      <div class="model-compare">
+        <div class="mc-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--llm)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <h3>Frontier LLM Training Resource Comparison (Best Available Public Estimates)</h3>
+        </div>
+        <table class="mc-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Parameters</th>
+              <th>Training Compute</th>
+              <th>Est. Training Cost</th>
+              <th>Energy Use</th>
+              <th>Training Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="model-badge mb-openai">OpenAI</div><br/>GPT-3</td>
+              <td>175B</td>
+              <td>3,640 petaflop/s-days</td>
+              <td>~$4.6M compute</td>
+              <td>~1,287 MWh<br/>502 tons CO₂</td>
+              <td>~26 days<br/>(10K V100 GPUs)</td>
+            </tr>
+            <tr>
+              <td><div class="model-badge mb-openai">OpenAI</div><br/>GPT-4</td>
+              <td>~1.76T (MoE est.)</td>
+              <td>~2.1 × 10²⁵ FLOPs</td>
+              <td>~$63M total<br/>~$40M amortized</td>
+              <td>~51,000–62,000 MWh<br/>(40–48× GPT-3)</td>
+              <td>~90–100 days<br/>(25K A100 GPUs)</td>
+            </tr>
+            <tr>
+              <td><div class="model-badge mb-anthropic">Anthropic</div><br/>Claude 3 Opus</td>
+              <td>~130B+ (est.)</td>
+              <td>Not publicly disclosed</td>
+              <td>Not publicly disclosed<br/>(est. $10–50M range)</td>
+              <td>Not publicly disclosed</td>
+              <td>Not publicly disclosed<br/>Constitutional AI method</td>
+            </tr>
+            <tr>
+              <td><div class="model-badge mb-google">Google</div><br/>Gemini Ultra</td>
+              <td>Not disclosed<br/>(multimodal)</td>
+              <td>~5.0 × 10²⁵ FLOPs (est.)</td>
+              <td>~$191M compute est.<br/>~$30M amortized</td>
+              <td>Higher than GPT-4<br/>(est. 90K+ MWh)</td>
+              <td>Trained on TPU v4 pods<br/>~several months</td>
+            </tr>
+            <tr>
+              <td><div class="model-badge mb-meta">Meta</div><br/>LLaMA 3 405B</td>
+              <td>405B (open source)</td>
+              <td>~3.8 × 10²⁵ FLOPs (est.)</td>
+              <td>Not publicly disclosed<br/>(open-source release)</td>
+              <td>~15.6 GWh (est.)<br/>for full series</td>
+              <td>~49 days<br/>(16K H100 GPUs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIFACT 3 INFO -->
+  <section class="section artifact-section" id="llm-artifact-info" style="padding-top:0;">
+    <div class="container">
+      <div class="sec-label llm">Portfolio Artifact 3 — Information</div>
+      <div class="sec-title">Artifact 3 <span class="llm">Documentation</span></div>
+      <div class="artifact-box llm-box">
+        <div class="artifact-header-label llm">Required Artifact Information — AIML-501 Portfolio · Artifact 3</div>
+        <h2>LLM Training Process &amp; Resource Costs Infographic</h2><br/>
+        <div class="artifact-grid">
+          <div class="afield"><div class="afield-label llm">Title</div><p>Training Generative AI Large Language Models: A Visual Infographic of the 8-Stage Training Pipeline and Associated Resource Costs for GPT-4, Claude, Gemini, and LLaMA</p></div>
+          <div class="afield"><div class="afield-label llm">Introduction</div><p>This artifact is the third portfolio entry for AIML-501: Model Development. It presents a detailed, data-driven visual infographic mapping the complete training process of frontier generative AI LLMs — from raw data collection through deployment — while quantifying the real resource costs at each stage using publicly available estimates from industry research.</p></div>
+          <div class="afield full"><div class="afield-label llm">Description</div><p>The infographic covers: (1) an 8-stage sequential training pipeline from data collection to deployment with detailed descriptions and resource tags for each stage; (2) four primary resource cost categories — data, compute, energy, and time — with real figures for GPT-4, GPT-3, Gemini Ultra, and LLaMA 3; (3) a visual cost breakdown chart showing how GPT-4's development budget was allocated across hardware, staff, networking, and energy; and (4) a comparative model table presenting the best available public estimates for parameters, compute, cost, energy, and training time across five major frontier models.</p></div>
+          <div class="afield"><div class="afield-label llm">Objective</div><p>To clearly illustrate and communicate the key steps and resource costs involved in training generative AI LLMs — demonstrating the ability to research, synthesize, and visually present complex infrastructure data for varied audiences including students, practitioners, investors, and policymakers.</p></div>
+          <div class="afield"><div class="afield-label llm">Process</div><p>The artifact was developed through: (1) reviewing the provided course resources on LLM training; (2) researching publicly available cost estimates from academic papers, industry reports, and investigative journalism; (3) structuring the 8-stage training pipeline from first principles; (4) building the visual infographic using HTML/CSS with step-by-step flow indicators, resource cards, a bar chart, and a comparison table; and (5) writing the explanatory document and reflection summarizing the main points and design rationale.</p></div>
+          <div class="afield"><div class="afield-label llm">Tools and Technologies Used</div><p>HTML5 and CSS3 for infographic design and layout; custom SVG-based visual elements and data visualization bar charts; GitHub Pages for portfolio hosting; academic sources including Cottier et al. (2024) and Strubell et al. (2019); industry reports from Epoch AI, SemiAnalysis, and Stanford HAI; generative AI platforms for research verification.</p></div>
+          <div class="afield full"><div class="afield-label llm">Value Proposition</div>
+            <div class="vp-grid">
+              <div class="vp-card"><h5>Unique Value</h5><p>This artifact bridges technical depth and practical accessibility — it does not simply describe LLM training abstractly but anchors every stage in real data from identifiable models. The inclusion of a cost breakdown chart and comparative model table makes this a genuinely informative reference for anyone making decisions about AI development, investment, or policy.</p></div>
+              <div class="vp-card"><h5>Relevance</h5><p>Understanding the infrastructure costs of frontier AI is critical for any AI/ML professional — not just researchers, but product managers, investors, policymakers, and business leaders. As training costs approach and exceed $1 billion per model run, this knowledge directly informs decisions about which organizations can participate in frontier AI development and why.</p></div>
+            </div>
+          </div>
+          <div class="afield full"><div class="afield-label llm">References &amp; Sources</div>
+            <ul class="refs-list">
+              <li>Cottier, B., Rahman, R., et al. (2024). The rising costs of training frontier AI models. <em>arXiv preprint arXiv:2405.21015.</em></li>
+              <li>Strubell, E., Ganesh, A., &amp; McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. <em>Proceedings of the 57th Annual Meeting of the ACL,</em> 3645–3650.</li>
+              <li>Ludvigsen, K. G. A. (2023). The carbon footprint of GPT-4. <em>Towards Data Science.</em> https://towardsdatascience.com</li>
+              <li>OpenAI. (2023). GPT-4 technical report. <em>arXiv preprint arXiv:2303.08774.</em></li>
+              <li>Google DeepMind. (2023). Gemini: A family of highly capable multimodal models. <em>arXiv preprint arXiv:2312.11805.</em></li>
+              <li>Meta AI. (2024). The LLaMA 3 herd of models. <em>arXiv preprint arXiv:2407.21783.</em></li>
+              <li>Epoch AI. (2024). How much energy does ChatGPT use? <em>Gradient Updates.</em> https://epoch.ai</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION 3 -->
+  <section class="section reflection-section" id="reflection3">
+    <div class="container">
+      <div class="sec-label llm">Artifact 3 — Portfolio Reflection</div>
+      <div class="sec-title">Learning Experience <span class="llm">&amp; LLM Training Insights</span></div>
+      <div class="reflection-box llm-ref">
+        <h2>Reflection on the LLM Training &amp; Resource Costs Artifact</h2>
+        <div class="r-block"><h3 class="llm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--llm)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>The Process I Used</h3><p>Creating this artifact required a different research approach than the previous two artifacts. While Artifacts 1 and 2 drew primarily on well-established technical knowledge, this artifact required finding, evaluating, and synthesizing real-world empirical data about training costs — much of which is either not publicly disclosed by companies or exists only as estimates in academic papers and investigative reporting. I reviewed the course resources on how LLMs work, then supplemented them with peer-reviewed research, including the Cottier et al. (2024) cost analysis paper, Epoch AI's energy estimates, and Google's and Meta's own technical reports. I then structured the 8-stage training pipeline from first principles, designed the visual infographic using HTML and CSS, and synthesized the data into the comparison table and cost breakdown chart.</p></div>
+        <div class="r-block"><h3 class="llm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--llm)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Key Decisions Made</h3><p>The most important design decision was choosing to present the training pipeline as a sequential 8-step process rather than grouping stages into fewer, broader categories. This approach better serves the assignment's goal of clearly communicating the key steps to varied audiences — including non-technical stakeholders like investors or policymakers. I also decided to clearly distinguish between amortized hardware cost (the cost spread over the hardware's useful life) and hardware acquisition cost, because conflating them produces wildly different numbers that confuse public discourse about AI costs. The $40M amortized figure and the $800M acquisition figure for GPT-4 are both accurate but describe completely different financial realities.</p></div>
+        <div class="r-block"><h3 class="llm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--llm)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Challenges I Overcame</h3><p>The primary challenge was dealing with incomplete and inconsistent public data. Most frontier AI companies do not publicly disclose training costs, energy consumption, or parameter counts. Anthropic has been particularly opaque — Claude's training costs and exact parameter counts are not publicly confirmed. This required clearly distinguishing between confirmed figures and estimates throughout the artifact, and citing the specific sources and methodologies behind each estimate. A second challenge was explaining the difference between training cost and inference cost — a distinction that is technically important but rarely communicated clearly. Inference accounts for over 80% of AI's total ongoing electricity consumption, yet public discussion focuses almost entirely on training costs.</p></div>
+        <div class="r-block"><h3 class="llm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--llm)" stroke-width="2.5"><line x1="12" y1="2" x2="12" y2="6"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="18" x2="12" y2="22"/></svg>What I Learned</h3><p>The most striking insight from this research was the sheer scale of the resource investment required to train a frontier model — and how rapidly costs are growing. GPT-4's training consumed an estimated 40–48 times more electricity than GPT-3, despite only having roughly 10 times more parameters. This non-linear relationship between model size and training cost was unexpected and highlights why frontier AI development is increasingly concentrated among a handful of organizations with billion-dollar compute budgets. I also learned that energy cost, while environmentally significant, represents only 2–6% of the total amortized training cost — meaning that computing hardware and human capital (R&amp;D staff) are actually the dominant cost drivers, not electricity.</p></div>
+        <div class="r-block"><h3 class="llm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--llm)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>How My Skills Developed &amp; Future Applications</h3><p>This artifact developed a research and synthesis skill that complements the technical skills demonstrated in Artifacts 1 and 2. Understanding the infrastructure and economic dimensions of AI is as important as understanding the algorithms — especially for anyone involved in AI strategy, product decisions, or investment analysis. This portfolio now demonstrates three complementary dimensions of AI/ML competency: (1) algorithmic breadth — knowing what algorithms exist and where they apply; (2) technical depth — understanding how neural networks work from the component level; and (3) infrastructure awareness — understanding what it actually costs to build and deploy frontier AI systems. Together, these artifacts present a well-rounded professional profile that I will continue building as this course progresses.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ARTIFACT 4 — EXPLAINABLE AI (XAI)
+══════════════════════════════════════════ -->
+<div id="artifact4-start">
+
+  <!-- ARTIFACT 4 BANNER -->
+  <section class="artifact-banner" style="border-top:1px solid rgba(244,63,94,.15);border-bottom:1px solid rgba(244,63,94,.15);background:linear-gradient(135deg,rgba(244,63,94,.04),var(--surface));">
+    <div class="container">
+      <div class="artifact-banner-inner">
+        <div class="artifact-num" style="color:var(--xai);">04</div>
+        <div>
+          <div class="abadge" style="background:rgba(244,63,94,.1);color:var(--xai);border:1px solid rgba(244,63,94,.2);">Artifact 4 · AIML-501</div>
+          <h2>Explainable AI (XAI): Challenges, Techniques &amp; Validation</h2>
+          <p>A comprehensive infographic on making AI decisions transparent and trustworthy — covering challenges, XAI techniques, industry efforts, and validation metrics for LLMs including GPT, Claude, Gemini, and LLaMA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: WHAT IS XAI -->
+  <section class="section" style="padding:80px 0 60px;" id="xai-intro">
+    <div class="container">
+      <div class="sec-label xai">Section 1 · Foundation</div>
+      <div class="sec-title">What Is <span class="xai">Explainable AI?</span></div>
+      <div class="xai-def-box">
+        <h3>Definition &amp; Importance of Explainable AI (XAI)</h3>
+        <p>Explainable AI (XAI) refers to a set of processes, methods, and tools designed to make the outputs and internal decision-making processes of artificial intelligence systems transparent, interpretable, and understandable to human users — including developers, regulators, domain experts, and the general public. Unlike traditional "black box" AI models — where inputs go in and outputs come out with no visibility into the reasoning — XAI systems are designed to explain <em>why</em> a particular output was generated, <em>which</em> input features were most influential, and <em>how confident</em> the model is in its response.</p>
+        <p>The urgency of XAI is driven by the rapid deployment of frontier LLMs like GPT-4, Claude, Gemini, and LLaMA in high-stakes domains where unexplainable AI decisions can cause direct harm — denied loans, misdiagnosed patients, and legally invalid automated judgments. IBM's 2023 Global AI Adoption Index found that over 50% of enterprise IT leaders cite lack of explainability as the primary barrier to scaling AI projects.</p>
+        <div class="xai-importance-grid">
+          <div class="xai-imp-card">
+            <div class="imp-icon">🏥</div>
+            <h4>Healthcare</h4>
+            <p>Clinicians must understand why an AI recommends a diagnosis before acting on it — lives depend on explainable clinical AI</p>
+          </div>
+          <div class="xai-imp-card">
+            <div class="imp-icon">⚖️</div>
+            <h4>Law &amp; Finance</h4>
+            <p>GDPR and the EU AI Act require auditable AI decisions with a right to explanation for all automated choices</p>
+          </div>
+          <div class="xai-imp-card">
+            <div class="imp-icon">🤝</div>
+            <h4>Trust &amp; Adoption</h4>
+            <p>Users are significantly more likely to adopt and correctly rely on AI systems they can understand and verify</p>
+          </div>
+          <div class="xai-imp-card">
+            <div class="imp-icon">🐛</div>
+            <h4>Debugging &amp; Safety</h4>
+            <p>Developers can identify and correct model errors, biases, and dangerous failure modes only when outputs are explainable</p>
+          </div>
+          <div class="xai-imp-card">
+            <div class="imp-icon">📋</div>
+            <h4>Regulation</h4>
+            <p>The EU AI Act mandates transparency for high-risk AI — non-compliance carries fines up to 3% of global annual revenue</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CHALLENGES -->
+  <section class="section" style="padding:0 0 80px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-top:80px;" id="xai-challenges">
+    <div class="container">
+      <div class="sec-label xai">Section 2 · Core Problems</div>
+      <div class="sec-title">6 Key Challenges in <span class="xai">Explainability</span></div>
+      <p style="font-size:.88rem;color:var(--muted);max-width:700px;line-height:1.82;margin-bottom:40px;">Large language models present unique and persistent explainability challenges stemming from their scale, architecture, and training methodology. These challenges affect GPT-4, Claude, Gemini, and LLaMA in different ways and require distinct solution strategies.</p>
+      <div class="xai-challenges-grid">
+
+        <div class="xai-ch-card x1">
+          <div class="xai-ch-icon" style="background:rgba(244,63,94,.1);">🔲</div>
+          <div class="xai-ch-num" style="color:var(--xai);">Challenge 01</div>
+          <div class="xai-ch-title">The Black Box Problem</div>
+          <div class="xai-ch-desc">LLMs operate as opaque systems where outputs emerge from billions or trillions of non-linear parameter interactions that no single component can fully explain. Even the creators of GPT-4, Claude, Gemini, and LLaMA cannot fully trace how their models arrive at specific outputs. Decisions emerge from distributed, dynamic internal structures that resist straightforward interpretation — a fundamental architectural challenge unlikely to disappear as models grow larger.</div>
+          <span class="xai-ch-badge" style="background:rgba(244,63,94,.1);color:var(--xai);border:1px solid rgba(244,63,94,.2);">High Impact · All LLMs</span>
+        </div>
+
+        <div class="xai-ch-card x2">
+          <div class="xai-ch-icon" style="background:rgba(232,121,249,.1);">📍</div>
+          <div class="xai-ch-num" style="color:var(--llm);">Challenge 02</div>
+          <div class="xai-ch-title">Post-Hoc Explanation Gap</div>
+          <div class="xai-ch-desc">Most XAI techniques generate explanations after a decision has already been made, rather than making the model's reasoning process inherently transparent. These post-hoc explanations may not accurately reflect the model's true internal reasoning — they approximate what happened rather than reveal it. LLMs can even produce hallucinated explanations — plausible-sounding rationales that do not correspond to their actual computational process. This gap fundamentally undermines trust in high-stakes deployments.</div>
+          <span class="xai-ch-badge" style="background:rgba(232,121,249,.1);color:var(--llm);border:1px solid rgba(232,121,249,.2);">High Impact · GPT, Claude</span>
+        </div>
+
+        <div class="xai-ch-card x3">
+          <div class="xai-ch-icon" style="background:rgba(16,185,129,.1);">⚠️</div>
+          <div class="xai-ch-num" style="color:var(--nn);">Challenge 03</div>
+          <div class="xai-ch-title">Data Quality &amp; Embedded Bias</div>
+          <div class="xai-ch-desc">LLMs trained on vast, uncurated web datasets inherit the biases, misinformation, and demographic imbalances present in that data. These biases manifest in outputs that may be subtly or overtly unfair — as demonstrated by documented cases of AI credit systems denying loans to women at higher rates than men. Identifying which training data caused a specific biased output is technically extremely difficult, making bias a persistent explainability and accountability challenge across all frontier models.</div>
+          <span class="xai-ch-badge" style="background:rgba(16,185,129,.1);color:var(--nn);border:1px solid rgba(16,185,129,.2);">Critical · All LLMs</span>
+        </div>
+
+        <div class="xai-ch-card x4">
+          <div class="xai-ch-icon" style="background:rgba(250,204,21,.1);">📊</div>
+          <div class="xai-ch-num" style="color:var(--gen);">Challenge 04</div>
+          <div class="xai-ch-title">Scale &amp; Computational Complexity</div>
+          <div class="xai-ch-desc">GPT-4 is estimated to have approximately 1.76 trillion parameters. Generating a meaningful explanation of how any single response emerged from interactions across that many parameters is computationally expensive and technically intractable with current methods. Existing XAI techniques like SHAP and LIME were designed for smaller models — scaling them to billion-parameter LLMs remains an active and largely unsolved research challenge that grows harder as models become more capable.</div>
+          <span class="xai-ch-badge" style="background:rgba(250,204,21,.1);color:var(--gen);border:1px solid rgba(250,204,21,.2);">Technical · GPT-4, Gemini</span>
+        </div>
+
+        <div class="xai-ch-card x5">
+          <div class="xai-ch-icon" style="background:rgba(179,136,255,.1);">🏛️</div>
+          <div class="xai-ch-num" style="color:var(--unsup);">Challenge 05</div>
+          <div class="xai-ch-title">Regulatory &amp; Legal Pressure</div>
+          <div class="xai-ch-desc">The EU AI Act (Regulation 2024/1689) classifies LLMs used in high-risk domains — healthcare, law, credit scoring, critical infrastructure — as requiring mandatory explainability and human oversight. The EU's GDPR already establishes a right to explanation for automated decisions. Failure to meet these requirements carries fines of up to 3% of global annual revenue. This creates urgent legal obligations that current LLM architectures are not fully equipped to satisfy, creating significant compliance risk for deploying organizations.</div>
+          <span class="xai-ch-badge" style="background:rgba(179,136,255,.1);color:var(--unsup);border:1px solid rgba(179,136,255,.2);">Regulatory · All LLMs</span>
+        </div>
+
+        <div class="xai-ch-card x6">
+          <div class="xai-ch-icon" style="background:rgba(251,146,60,.1);">🎯</div>
+          <div class="xai-ch-num" style="color:var(--cv);">Challenge 06</div>
+          <div class="xai-ch-title">Accuracy vs. Interpretability Trade-Off</div>
+          <div class="xai-ch-desc">There exists a fundamental tension between model performance and explainability. Simpler, more interpretable models — like decision trees or linear regression — are easier to explain but significantly less capable than frontier LLMs. The most accurate models are the least interpretable. Organizations cannot solve the black box problem by simply switching to more explainable models without sacrificing the capabilities that make LLMs valuable — making this a genuine design constraint rather than an engineering oversight.</div>
+          <span class="xai-ch-badge" style="background:rgba(251,146,60,.1);color:var(--cv);border:1px solid rgba(251,146,60,.2);">Design Trade-Off · All Models</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TECHNIQUES -->
+  <section class="section" style="padding:80px 0;" id="xai-techniques">
+    <div class="container">
+      <div class="sec-label xai">Section 3 · Current Solutions</div>
+      <div class="sec-title">XAI Techniques &amp; <span class="xai">Approaches</span></div>
+      <p style="font-size:.88rem;color:var(--muted);max-width:700px;line-height:1.82;margin-bottom:40px;">Researchers and industry practitioners have developed a range of tools and methodologies to improve LLM transparency — each addressing a different dimension of the explainability challenge from feature attribution to constitutional alignment.</p>
+      <div class="xai-tech-grid">
+
+        <div class="xai-tech-card">
+          <div class="xai-tech-header">
+            <div class="xai-tech-icon" style="background:rgba(244,63,94,.1);">📐</div>
+            <div>
+              <div class="xai-tech-tag" style="color:var(--xai);">Feature Attribution</div>
+              <div class="xai-tech-name">SHAP — Shapley Additive Explanations</div>
+            </div>
+          </div>
+          <div class="xai-tech-desc">SHAP assigns each input feature a numerical importance score (Shapley value) derived from cooperative game theory, measuring its contribution to the model's output. It generates both local explanations (why the model made this specific prediction) and global explanations (which features matter most overall). SHAP is model-agnostic, mathematically grounded, and widely used in healthcare to explain clinical AI predictions and in finance to audit credit scoring algorithms. Limitations: computationally expensive at LLM scale.</div>
+          <div class="xai-tech-tags">
+            <span class="xai-tag">Model-agnostic</span><span class="xai-tag">Local &amp; Global</span><span class="xai-tag">Healthcare/Finance</span><span class="xai-tag">Mathematically grounded</span>
+          </div>
+        </div>
+
+        <div class="xai-tech-card">
+          <div class="xai-tech-header">
+            <div class="xai-tech-icon" style="background:rgba(16,185,129,.1);">🔍</div>
+            <div>
+              <div class="xai-tech-tag" style="color:var(--nn);">Local Approximation</div>
+              <div class="xai-tech-name">LIME — Local Interpretable Model-Agnostic Explanations</div>
+            </div>
+          </div>
+          <div class="xai-tech-desc">LIME explains individual predictions by approximating complex model behavior locally with a simpler interpretable model (linear regression). It perturbs the input slightly, observes how the output changes, and builds a local explanation around that observation. For LLMs, LIME identifies which words or phrases in a prompt most influenced a specific response. Computationally lighter than SHAP but less stable — explanations can vary across runs due to random perturbation sampling, reducing reliability for critical applications.</div>
+          <div class="xai-tech-tags">
+            <span class="xai-tag">GPT, Claude, Gemini</span><span class="xai-tag">Text &amp; image</span><span class="xai-tag">Individual predictions</span><span class="xai-tag">Lightweight</span>
+          </div>
+        </div>
+
+        <div class="xai-tech-card">
+          <div class="xai-tech-header">
+            <div class="xai-tech-icon" style="background:rgba(91,143,255,.1);">👁️</div>
+            <div>
+              <div class="xai-tech-tag" style="color:var(--accent);">Internal Visualization</div>
+              <div class="xai-tech-name">Attention Visualization &amp; Mechanistic Interpretability</div>
+            </div>
+          </div>
+          <div class="xai-tech-desc">Attention visualization maps which input tokens a Transformer attends to most when generating each output token. Probing classifiers test whether specific concepts are encoded in a model's internal hidden states. Anthropic applied sparse autoencoders to Claude 3 Sonnet's neurons — identifying which neuron combinations correspond to human-interpretable concepts such as "crime" or "royalty" — a breakthrough in mechanistic interpretability. While not a complete explanation framework, these methods reveal meaningful internal structure that was previously inaccessible.</div>
+          <div class="xai-tech-tags">
+            <span class="xai-tag">Anthropic Claude</span><span class="xai-tag">Sparse autoencoders</span><span class="xai-tag">Attention maps</span><span class="xai-tag">Mechanistic interpretability</span>
+          </div>
+        </div>
+
+        <div class="xai-tech-card">
+          <div class="xai-tech-header">
+            <div class="xai-tech-icon" style="background:rgba(250,204,21,.1);">💬</div>
+            <div>
+              <div class="xai-tech-tag" style="color:var(--gen);">Reasoning Transparency</div>
+              <div class="xai-tech-name">Chain-of-Thought (CoT) Prompting</div>
+            </div>
+          </div>
+          <div class="xai-tech-desc">Chain-of-Thought prompting encourages LLMs to generate step-by-step reasoning traces before arriving at a final answer, making their logical process visible and auditable. OpenAI's o1 and o3 models are specifically trained to use extended internal reasoning chains. Users can access CoT explanations by asking models to "think step by step" or "show your reasoning." While CoT significantly improves transparency and accuracy on complex reasoning tasks, the generated reasoning may not perfectly mirror the model's underlying computational process — it represents a plausible reconstruction rather than a direct readout.</div>
+          <div class="xai-tech-tags">
+            <span class="xai-tag">OpenAI o1/o3</span><span class="xai-tag">GPT-4, Claude, Gemini</span><span class="xai-tag">Step-by-step reasoning</span><span class="xai-tag">User-accessible</span>
+          </div>
+        </div>
+
+        <div class="xai-tech-card">
+          <div class="xai-tech-header">
+            <div class="xai-tech-icon" style="background:rgba(179,136,255,.1);">🔄</div>
+            <div>
+              <div class="xai-tech-tag" style="color:var(--unsup);">Counterfactual Analysis</div>
+              <div class="xai-tech-name">Counterfactual Explanations &amp; Bias Detection</div>
+            </div>
+          </div>
+          <div class="xai-tech-desc">Counterfactual explanations answer: "What would need to be different about the input for the model to produce a different output?" If an LLM generates a biased response, a counterfactual approach modifies the input slightly and observes whether the bias disappears — identifying the conditions under which the problem occurs. This technique is particularly valuable for bias detection and fairness auditing in high-stakes LLM deployments, and is recommended under the EU AI Act's requirements for transparency in automated decision-making affecting individuals.</div>
+          <div class="xai-tech-tags">
+            <span class="xai-tag">Bias detection</span><span class="xai-tag">EU AI Act compliance</span><span class="xai-tag">Fairness auditing</span><span class="xai-tag">What-if analysis</span>
+          </div>
+        </div>
+
+        <div class="xai-tech-card">
+          <div class="xai-tech-header">
+            <div class="xai-tech-icon" style="background:rgba(251,146,60,.1);">🧬</div>
+            <div>
+              <div class="xai-tech-tag" style="color:var(--cv);">Constitutional Alignment</div>
+              <div class="xai-tech-name">Constitutional AI — Anthropic's Alignment Transparency</div>
+            </div>
+          </div>
+          <div class="xai-tech-desc">Anthropic's Constitutional AI (CAI) is a training methodology that makes Claude's alignment criteria explicit and auditable. Rather than relying solely on opaque RLHF signals, CAI trains the model using a written set of publicly disclosed principles — a "constitution" — guiding it to critique and revise its own outputs. This represents a qualitatively different approach: rather than explaining individual outputs post-hoc, CAI makes the model's design objectives transparent from the outset. The principles are human-readable and publicly available, making Claude's behavioral guardrails among the most transparent in the industry.</div>
+          <div class="xai-tech-tags">
+            <span class="xai-tag">Anthropic Claude</span><span class="xai-tag">Publicly disclosed principles</span><span class="xai-tag">Self-critique training</span><span class="xai-tag">Design-time transparency</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INDUSTRY EFFORTS -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 0;" id="xai-industry">
+    <div class="container">
+      <div class="sec-label xai">Section 4 · Industry Leaders</div>
+      <div class="sec-title">What Leading AI Organizations <span class="xai">Are Doing</span></div>
+      <p style="font-size:.88rem;color:var(--muted);max-width:700px;line-height:1.82;margin-bottom:40px;">OpenAI, Anthropic, Google DeepMind, and Meta are each pursuing distinct strategies to improve the explainability and transparency of their flagship LLMs — from technical research to regulatory documentation.</p>
+      <div class="xai-company-grid">
+
+        <div class="xai-company-card">
+          <div class="xai-company-hdr">
+            <div class="xai-company-logo" style="background:rgba(16,185,129,.1);color:var(--nn);">OAI</div>
+            <div>
+              <div class="xai-company-name">OpenAI</div>
+              <div class="xai-company-model">GPT-4 · o1 · o3</div>
+            </div>
+          </div>
+          <ul class="xai-company-list">
+            <li>Developed o1 and o3 models with extended internal reasoning chains — logical steps visible before final output</li>
+            <li>Published GPT-4 Technical Report disclosing capability evaluations and safety testing methodology</li>
+            <li>Model Spec: publicly released document defining expected model behavior and value alignment criteria</li>
+            <li>External researcher access program enabling independent model auditing and red-teaming</li>
+            <li>Systematic safety evaluations including dangerous capability assessments before each major release</li>
+          </ul>
+        </div>
+
+        <div class="xai-company-card">
+          <div class="xai-company-hdr">
+            <div class="xai-company-logo" style="background:rgba(244,63,94,.1);color:var(--xai);">ANT</div>
+            <div>
+              <div class="xai-company-name">Anthropic</div>
+              <div class="xai-company-model">Claude 3 · 3.5 · 3.7</div>
+            </div>
+          </div>
+          <ul class="xai-company-list">
+            <li>Constitutional AI (CAI): publicly disclosed behavioral principles used to align Claude during training</li>
+            <li>Mechanistic interpretability: sparse autoencoders applied to Claude 3 Sonnet revealing neuron-level concept encoding</li>
+            <li>"Scaling Monosemanticity" research: identifying individual interpretable features in LLM representations</li>
+            <li>Responsible Scaling Policy: public commitment linking model capabilities to safety evaluation thresholds</li>
+            <li>Detailed model cards with safety evaluation results for every Claude release</li>
+          </ul>
+        </div>
+
+        <div class="xai-company-card">
+          <div class="xai-company-hdr">
+            <div class="xai-company-logo" style="background:rgba(91,143,255,.1);color:var(--accent);">GGL</div>
+            <div>
+              <div class="xai-company-name">Google DeepMind</div>
+              <div class="xai-company-model">Gemini Ultra · Pro · Flash</div>
+            </div>
+          </div>
+          <ul class="xai-company-list">
+            <li>TCAV (Testing with Concept Activation Vectors): probes internal model representations for human-defined concepts</li>
+            <li>Gemini Technical Report: detailed documentation of training methodology, safety evaluations, and benchmarks</li>
+            <li>Model Cards and Datasheets published for all major model releases covering capability and safety data</li>
+            <li>AI Principles: published guidelines governing AI development including fairness, safety, and accountability</li>
+            <li>SynthID: watermarking technology enabling traceability of AI-generated content</li>
+          </ul>
+        </div>
+
+        <div class="xai-company-card">
+          <div class="xai-company-hdr">
+            <div class="xai-company-logo" style="background:rgba(250,204,21,.1);color:var(--gen);">META</div>
+            <div>
+              <div class="xai-company-name">Meta AI</div>
+              <div class="xai-company-model">LLaMA 2 · 3 · 3.1 · 3.3</div>
+            </div>
+          </div>
+          <ul class="xai-company-list">
+            <li>Open-source model release: LLaMA weights, architecture, and training methodology publicly available for independent auditing</li>
+            <li>LLaMA 3 Technical Report: detailed disclosure of training data composition and safety fine-tuning methods</li>
+            <li>Responsible Use Guide: published documentation on safe and appropriate use of LLaMA models</li>
+            <li>Community-driven transparency through open-source ecosystem enabling global XAI research</li>
+            <li>Purple Llama: open-source safety tools released for evaluating and improving LLM safety and explainability</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: VALIDATION & METRICS -->
+  <section class="section" style="padding:80px 0;" id="xai-validation">
+    <div class="container">
+      <div class="sec-label xai">Section 5 · Trust &amp; Reliability</div>
+      <div class="sec-title">Validation &amp; Performance <span class="xai">Metrics</span></div>
+      <p style="font-size:.88rem;color:var(--muted);max-width:700px;line-height:1.82;margin-bottom:40px;">Validation processes and performance metrics are the empirical foundation of trustworthy AI — providing measurable, objective evidence of model reliability, fairness, and safety before and after deployment. They transform qualitative claims about AI trustworthiness into quantifiable, auditable evidence.</p>
+      <div class="xai-validation-layout">
+
+        <div class="xai-metrics-box">
+          <h3>Key Performance Metrics for LLM Reliability &amp; Trustworthiness</h3>
+          <div class="xai-metric-bars">
+            <div class="xai-metric-row">
+              <div class="xai-metric-label">MMLU Accuracy</div>
+              <div class="xai-metric-track"><div class="xai-metric-fill" style="width:90%;background:linear-gradient(90deg,var(--nn),#34d399);"></div></div>
+              <div class="xai-metric-val">90% ✦</div>
+            </div>
+            <div class="xai-metric-row">
+              <div class="xai-metric-label">TruthfulQA Score</div>
+              <div class="xai-metric-track"><div class="xai-metric-fill" style="width:71%;background:linear-gradient(90deg,var(--accent),#60a5fa);"></div></div>
+              <div class="xai-metric-val">71%</div>
+            </div>
+            <div class="xai-metric-row">
+              <div class="xai-metric-label">HumanEval (Code)</div>
+              <div class="xai-metric-track"><div class="xai-metric-fill" style="width:85%;background:linear-gradient(90deg,var(--xai),#fb7185);"></div></div>
+              <div class="xai-metric-val">85%</div>
+            </div>
+            <div class="xai-metric-row">
+              <div class="xai-metric-label">HellaSwag</div>
+              <div class="xai-metric-track"><div class="xai-metric-fill" style="width:95%;background:linear-gradient(90deg,var(--unsup),#a78bfa);"></div></div>
+              <div class="xai-metric-val">95%</div>
+            </div>
+            <div class="xai-metric-row">
+              <div class="xai-metric-label">Bias Mitigation</div>
+              <div class="xai-metric-track"><div class="xai-metric-fill" style="width:78%;background:linear-gradient(90deg,var(--gen),#fbbf24);"></div></div>
+              <div class="xai-metric-val">78%</div>
+            </div>
+            <div class="xai-metric-row">
+              <div class="xai-metric-label">Safety Filter Rate</div>
+              <div class="xai-metric-track"><div class="xai-metric-fill" style="width:98%;background:linear-gradient(90deg,var(--tab),#4ade80);"></div></div>
+              <div class="xai-metric-val">98%</div>
+            </div>
+          </div>
+          <p style="font-size:.71rem;color:var(--muted);margin-top:16px;line-height:1.6;">✦ Gemini Ultra — first model to exceed human expert performance on MMLU (90.0% vs. 89.8% human expert baseline). Metrics are representative industry benchmarks, not all from a single model.</p>
+        </div>
+
+        <div class="xai-val-items">
+          <div class="xai-val-item">
+            <div class="xai-val-hdr">
+              <div class="xai-val-icon" style="background:rgba(244,63,94,.1);">📋</div>
+              <div class="xai-val-title">Benchmark Evaluation</div>
+            </div>
+            <div class="xai-val-desc">Standardized test suites — MMLU (57 academic subjects), TruthfulQA (factual accuracy), HumanEval (coding), HellaSwag (commonsense), BBH (Big-Bench Hard) — provide objective, reproducible evidence of model capability. Benchmark scores are the primary empirical basis for pre-deployment reliability claims and enable meaningful cross-model comparisons that drive accountability in the industry.</div>
+          </div>
+          <div class="xai-val-item">
+            <div class="xai-val-hdr">
+              <div class="xai-val-icon" style="background:rgba(16,185,129,.1);">🔴</div>
+              <div class="xai-val-title">Red-Teaming &amp; Adversarial Testing</div>
+            </div>
+            <div class="xai-val-desc">Red-teaming involves human evaluators and automated systems deliberately attempting to elicit harmful, biased, or incorrect outputs. This process identifies failure modes and safety gaps that standard benchmarks miss. OpenAI, Anthropic, and Google all conduct systematic red-teaming and publish findings summaries — directly improving model safety by exposing weaknesses before public release.</div>
+          </div>
+          <div class="xai-val-item">
+            <div class="xai-val-hdr">
+              <div class="xai-val-icon" style="background:rgba(91,143,255,.1);">⚖️</div>
+              <div class="xai-val-title">Fairness &amp; Bias Auditing</div>
+            </div>
+            <div class="xai-val-desc">Fairness metrics measure whether model outputs are equitable across demographic groups — by race, gender, nationality, and age. Disparate impact analysis, demographic parity tests, and counterfactual fairness metrics identify and quantify bias. Required under the EU AI Act for high-risk AI systems and increasingly expected by enterprise customers seeking responsible AI deployment.</div>
+          </div>
+          <div class="xai-val-item">
+            <div class="xai-val-hdr">
+              <div class="xai-val-icon" style="background:rgba(250,204,21,.1);">📊</div>
+              <div class="xai-val-title">Calibration &amp; Uncertainty Estimation</div>
+            </div>
+            <div class="xai-val-desc">A well-calibrated model's confidence levels accurately reflect the probability that its outputs are correct. Reliability diagrams and Brier scores measure calibration quality. Poorly calibrated models are particularly dangerous in healthcare or legal contexts — overconfident wrong answers can cause direct harm. Uncertainty estimation helps quantify how confident a model should be about any given response.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLANATORY DOCUMENT -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 0;" id="xai-explanatory">
+    <div class="container">
+      <div class="sec-label xai">Required Explanatory Document</div>
+      <div class="sec-title">Summary, Key Considerations <span class="xai">&amp; Design Rationale</span></div>
+      <div class="xai-exp-box">
+        <h3>Understanding XAI: From Black Boxes to Trustworthy AI</h3>
+        <p>This infographic explores Explainable AI (XAI) — the practice of making large language model decisions transparent, interpretable, and auditable. The artifact identifies six core challenges that make LLMs like GPT-4, Claude, Gemini, and LLaMA difficult to explain: the black box problem arising from trillion-parameter non-linear interactions; the gap between post-hoc explanations and true model reasoning; embedded data biases inherited from uncurated training corpora; the technical intractability of explaining models at LLM scale; growing regulatory pressure from the EU AI Act and GDPR; and the fundamental accuracy-versus-interpretability trade-off that prevents organizations from simply switching to simpler models. These challenges are not merely academic — they represent concrete barriers to responsible AI deployment in healthcare, finance, and law, where unexplainable AI decisions can result in patient harm, financial discrimination, or legally invalid automated judgments requiring regulatory accountability.</p>
+        <p>Explainability, validation, and performance metrics are deeply interconnected pillars of trustworthy AI — none is sufficient alone. Validation benchmarks like MMLU and TruthfulQA provide measurable evidence that a model performs accurately across diverse tasks. Red-teaming and adversarial testing expose failure modes that standard benchmarks miss. Fairness audits ensure equitable outcomes across demographic groups. And calibration testing verifies that a model's expressed confidence is accurate — preventing the dangerous overconfidence that characterizes many hallucinating LLMs. The XAI techniques documented here — SHAP and LIME for feature attribution, attention visualization and mechanistic interpretability for internal probing, chain-of-thought prompting for reasoning transparency, counterfactual analysis for bias detection, and Constitutional AI for alignment transparency — represent the current technical frontier. Together with the validation processes and industry efforts by OpenAI, Anthropic, Google DeepMind, and Meta, they form a layered accountability framework that makes AI systems not just powerful but genuinely trustworthy and auditable.</p>
+        <div class="xai-design-note">
+          <h4>Design Rationale</h4>
+          <p>This artifact maintains the established dark-theme portfolio aesthetic (deep navy background, Instrument Serif headings, Bricolage Grotesque body) while using rose/coral (#f43f5e) as Artifact 4's signature accent — distinct from Artifacts 1 (blue), 2 (teal/green), and 3 (fuchsia), creating visual differentiation within a cohesive portfolio system. The six-challenge grid enables direct parallel comparison between distinct problem categories. Color-coding maps consistently: rose = XAI/black box, fuchsia = post-hoc gaps, green = bias, yellow = scale, purple = regulation, orange = trade-offs. The techniques section uses a two-column layout pairing each method with specific model applications. The validation section combines quantitative metric bars with qualitative process descriptions to serve both technical and non-technical audiences simultaneously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIFACT 4 INFO -->
+  <section class="section artifact-section" id="xai-artifact-info" style="padding-top:80px;">
+    <div class="container">
+      <div class="sec-label xai">Portfolio Artifact 4 — Information</div>
+      <div class="sec-title">Artifact 4 <span class="xai">Documentation</span></div>
+      <div class="artifact-box xai-box">
+        <div class="artifact-header-label xai">Required Artifact Information — AIML-501 Portfolio · Artifact 4</div>
+        <h2>Explainable AI (XAI): Challenges, Techniques &amp; Validation for LLMs</h2><br/>
+        <div class="artifact-grid">
+          <div class="afield"><div class="afield-label xai">Title</div><p>Explainable AI (XAI) for Large Language Models: A Visual Framework of Challenges, Industry Techniques, Validation Processes, and Performance Metrics for Transparent and Trustworthy AI Deployment</p></div>
+          <div class="afield"><div class="afield-label xai">Introduction</div><p>This is the fourth portfolio artifact for AIML-501: Model Development at Indiana Wesleyan University. It presents a comprehensive visual infographic communicating the concept, challenges, current solutions, and validation processes of Explainable AI — designed to be accessible to both technical practitioners and non-technical stakeholders including healthcare administrators, financial regulators, legal professionals, and policymakers.</p></div>
+          <div class="afield full"><div class="afield-label xai">Description</div><p>The artifact covers five interconnected sections: (1) XAI definition and its critical importance across healthcare, finance, and legal domains with five real-world application contexts; (2) six core explainability challenges for LLMs including black box opacity, post-hoc explanation gaps, data bias, computational scale, regulatory pressure, and the accuracy-interpretability trade-off; (3) six current XAI techniques — SHAP, LIME, attention visualization and mechanistic interpretability, chain-of-thought prompting, counterfactual analysis, and Constitutional AI — with specific applications to GPT-4, Claude, Gemini, and LLaMA; (4) industry transparency efforts by OpenAI, Anthropic, Google DeepMind, and Meta; and (5) validation processes and performance metrics including benchmark evaluation, red-teaming, fairness auditing, and calibration testing with representative metric data.</p></div>
+          <div class="afield"><div class="afield-label xai">Objective</div><p>To research, synthesize, and visually communicate the key challenges, current solutions, and validation approaches in Explainable AI for LLMs — fulfilling course learning objectives of explaining XAI obstacles, describing industry techniques, demonstrating the role of validation and performance metrics, and developing visual communication skills for a non-technical audience as specified in the assignment rubric.</p></div>
+          <div class="afield"><div class="afield-label xai">Process</div><p>Developed through: (1) reviewing course-provided background on XAI, black box challenges, attention visualization, and chain-of-thought prompting; (2) researching peer-reviewed literature on SHAP, LIME, and Constitutional AI; (3) reviewing EU AI Act text and IBM Global AI Adoption Index data; (4) synthesizing findings into five structured sections; (5) designing the visual infographic in HTML/CSS maintaining portfolio design consistency; and (6) writing the required explanatory document and reflection articulating design rationale and key insights gained.</p></div>
+          <div class="afield"><div class="afield-label xai">Tools and Technologies Used</div><p>HTML5 and CSS3 for visual infographic design consistent with existing portfolio aesthetic; custom metric visualization bar charts using CSS gradients; Instrument Serif and Bricolage Grotesque typography (Google Fonts) matching the established portfolio design system; GitHub Pages for public portfolio hosting; peer-reviewed academic literature including Arrieta et al. (2020) and Wei et al. (2022); primary industry sources including EU AI Act text, IBM AI Adoption Index 2023, and company technical reports.</p></div>
+          <div class="afield full"><div class="afield-label xai">Value Proposition</div>
+            <div class="vp-grid">
+              <div class="vp-card"><h5>Unique Value</h5><p>This artifact bridges technical depth and practical accessibility — it does not describe XAI abstractly but anchors every challenge and technique in specific, named models and real regulatory requirements. The connection between academic XAI research and the EU AI Act's enforceable legal obligations makes this a reference immediately applicable to professional decision-making contexts in AI governance, procurement, and deployment strategy.</p></div>
+              <div class="vp-card"><h5>Relevance</h5><p>As AI systems are deployed in increasingly high-stakes domains, explainability is transitioning from a research interest to a legal requirement. Any professional working in AI development, deployment, procurement, compliance, or governance needs to understand XAI concepts. This artifact, combined with the three prior portfolio artifacts, positions Ameer Hamza as a practitioner who understands not just how AI works technically, but how to make it accountable, transparent, and legally compliant.</p></div>
+            </div>
+          </div>
+          <div class="afield full"><div class="afield-label xai">References (APA 7th Edition)</div>
+            <ul class="refs-list">
+              <li>Arrieta, A. B., Díaz-Rodríguez, N., Del Ser, J., Bennetot, A., Tabik, S., Barbado, A., García, S., Gil-López, S., Molina, D., Benjamins, R., Chatila, R., &amp; Herrera, F. (2020). Explainable artificial intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. <em>Information Fusion, 58,</em> 82–115. https://doi.org/10.1016/j.inffus.2019.12.012</li>
+              <li>Anthropic. (2024). <em>Scaling monosemanticity: Extracting interpretable features from Claude 3 Sonnet.</em> Anthropic Research. https://www.anthropic.com/research</li>
+              <li>European Parliament. (2024). <em>Regulation (EU) 2024/1689 of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act).</em> Official Journal of the European Union.</li>
+              <li>Google DeepMind. (2023). Gemini: A family of highly capable multimodal models. <em>arXiv preprint arXiv:2312.11805.</em> https://doi.org/10.48550/arXiv.2312.11805</li>
+              <li>IBM Institute for Business Value. (2023). <em>Global AI adoption index 2023.</em> IBM Corporation. https://ibm.com/thought-leadership/institute-business-value/en-us/report/ai-adoption-index</li>
+              <li>Lundberg, S. M., &amp; Lee, S. I. (2017). A unified approach to interpreting model predictions. <em>Advances in Neural Information Processing Systems, 30,</em> 4765–4774.</li>
+              <li>OpenAI. (2023). GPT-4 technical report. <em>arXiv preprint arXiv:2303.08774.</em> https://doi.org/10.48550/arXiv.2303.08774</li>
+              <li>Ribeiro, M. T., Singh, S., &amp; Guestrin, C. (2016). "Why should I trust you?": Explaining the predictions of any classifier. <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining,</em> 1135–1144. https://doi.org/10.1145/2939672.2939778</li>
+              <li>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., Le, Q., &amp; Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. <em>Advances in Neural Information Processing Systems, 35,</em> 24824–24837.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION 4 -->
+  <section class="section reflection-section" id="reflection4">
+    <div class="container">
+      <div class="sec-label xai">Artifact 4 — Portfolio Reflection</div>
+      <div class="sec-title">Learning Experience <span class="xai">&amp; XAI Insights</span></div>
+      <div class="reflection-box xai-ref">
+        <h2>Reflection on the Explainable AI Artifact</h2>
+        <div class="r-block">
+          <h3 class="xai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--xai)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>The Process I Used</h3>
+          <p>Creating this artifact required integrating theoretical knowledge with current industry practice in a field evolving more rapidly than perhaps any other in computer science. I began by thoroughly reviewing the course-provided background materials on XAI — the opacity and complexity of black box systems, post-hoc explanation challenges, data quality and bias, attention visualization, and chain-of-thought prompting. I then researched peer-reviewed literature on SHAP and LIME, reviewed Anthropic's published mechanistic interpretability research on Claude 3 Sonnet, and studied the text of the EU AI Act to understand the regulatory dimensions of explainability. I organized the findings into a five-section structure covering definition, challenges, techniques, industry efforts, and validation — then designed the infographic using HTML and CSS, maintaining visual consistency with the three prior portfolio artifacts to present a cohesive professional portfolio.</p>
+        </div>
+        <div class="r-block">
+          <h3 class="xai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--xai)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Key Decisions Made</h3>
+          <p>The most consequential design decision was organizing the challenges into six distinct categories rather than treating explainability as a single monolithic problem. This reflects a genuine research insight: the challenges of LLM explainability are heterogeneous — the black box problem is architectural, the post-hoc explanation gap is methodological, data bias is a data quality issue, scale is computational, regulatory pressure is external, and the accuracy-interpretability trade-off is a fundamental design constraint. Each requires a different solution strategy, and conflating them would produce a misleading picture. I also chose to include Constitutional AI as a techniques entry, despite it being primarily a training methodology, because it represents a qualitatively different approach to transparency — making alignment criteria explicit at design time rather than explaining individual outputs after the fact.</p>
+        </div>
+        <div class="r-block">
+          <h3 class="xai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--xai)" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Challenges I Overcame</h3>
+          <p>The most difficult challenge was accurately representing Anthropic's mechanistic interpretability research without overstating what has been achieved. The sparse autoencoder work on Claude 3 Sonnet is genuinely groundbreaking in identifying human-interpretable concepts in LLM neuron activations, but it is early-stage and does not yet provide a complete or reliable explanation framework for deployed models. Striking the right epistemic balance required careful reading of the primary source material. A second challenge was explaining the EU AI Act's requirements clearly without oversimplifying legal nuances — the Act's risk categories, fine structures, and compliance timelines are complex but directly relevant to anyone deploying LLMs in professional contexts. I also had to carefully distinguish between interpretability (understanding how a model works internally) and explainability (communicating why a specific output was produced) — a distinction often blurred in popular discourse but with significant implications for which tools are appropriate.</p>
+        </div>
+        <div class="r-block">
+          <h3 class="xai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--xai)" stroke-width="2.5"><line x1="12" y1="2" x2="12" y2="6"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="18" x2="12" y2="22"/></svg>What I Learned</h3>
+          <p>The most significant insight was understanding that explainability is not a technical problem that can be solved once and declared complete — it is an ongoing, multi-stakeholder challenge requiring simultaneous progress on technical, regulatory, and organizational fronts. IBM's finding that over 50% of enterprise IT leaders cite explainability as the primary AI scaling barrier reframed XAI for me: it is not primarily a research curiosity but a practical deployment bottleneck with direct business and societal consequences. I also gained a much clearer understanding of why validation and performance metrics are essential components of explainability — not separate concerns. Benchmarks, red-teaming, fairness audits, and calibration testing collectively transform qualitative claims about AI trustworthiness into quantifiable, auditable evidence that can satisfy regulatory requirements and stakeholder expectations.</p>
+        </div>
+        <div class="r-block">
+          <h3 class="xai"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--xai)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>How My Skills Developed &amp; Future Applications</h3>
+          <p>This fourth artifact adds a critical dimension to the portfolio that the first three did not address: the accountability and governance perspective on AI systems. Artifact 1 (ML Algorithms) demonstrated breadth across the algorithm landscape. Artifact 2 (Neural Networks) demonstrated technical depth in model architecture. Artifact 3 (LLM Training Costs) demonstrated infrastructure and economic awareness. Artifact 4 (XAI) adds responsible AI literacy — the ability to reason about AI systems not just in terms of what they can do, but in terms of whether their decisions can be understood, audited, challenged, and held accountable. Together, these four artifacts demonstrate the full professional competency profile that distinguishes a responsible AI/ML practitioner from a purely technical one. Moving forward, I intend to apply this XAI framework whenever evaluating or deploying AI systems — systematically asking not just whether a model is accurate, but whether it is explainable, validated, fair, and compliant with applicable legal standards. This mindset is becoming a non-negotiable professional requirement across every industry that deploys AI at scale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Ameer Hamza</strong> · AIML-501: Model Development · Indiana Wesleyan University · Instructor: <strong>Dr. Eskinder Belete</strong> · 2026</p>
+  <p style="margin-top:10px;font-size:.72rem;color:#1e2535;">Professional Portfolio · Artifact 1: ML Algorithm Framework · Artifact 2: Neural Network Components · Artifact 3: LLM Training &amp; Resource Costs · Artifact 4: Explainable AI (XAI)</p>
+</footer>
+
+</body>
+</html>
